@@ -12,6 +12,7 @@ const ICON={
   media:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
+let section=(location.hash==='#posts'||((!location.hash||location.hash.includes('access_token'))&&localStorage.getItem('xr-section')==='posts'))?'posts':'replies';
 let rows=[],me=null,tab='swipe',swipeF='all',statusF='all',query='',undoStack=[],front=[],drafts={},busy=false;
 
 /* ---------- helpers ---------- */
@@ -58,7 +59,7 @@ async function route(session){
   if(error||!ok){$('#deniedEmail').textContent=me.email;show('#denied');return}
   $('#meBtn').textContent=initials(me.email.split('@')[0].replace(/[._-]/g,' '));$('#meEmail').textContent=me.email;
   if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
-  await load();show('#app');render();
+  await Promise.all([load(),XP.load()]);show('#app');setSection(section);
 }
 sb.auth.onAuthStateChange((ev,session)=>{clearTimeout(routing);routing=setTimeout(()=>route(session),0)});
 
@@ -77,17 +78,23 @@ async function save(id,patch){
 /* ---------- render ---------- */
 function counts(){
   const c={pending:0,accepted:0,pushed:0,rejected:0};rows.forEach(r=>c[r.status]++);
-  $('#cPending').textContent=c.pending;$('#cQueue').textContent=c.accepted;$('#cAll').textContent=rows.length;
+  $('#sRep').textContent=c.pending;
+  if(section==='replies'){$('#cPending').textContent=c.pending;$('#cQueue').textContent=c.accepted;$('#cAll').textContent=rows.length}
+  window.XP&&XP.counts(section==='posts');
   $$('#statusFilter button').forEach(b=>{const s=b.dataset.s;b.querySelector('i').textContent=s==='all'?rows.length:c[s]});
   return c;
 }
-function render(){counts();if(tab==='swipe')renderDeck();if(tab==='queue')renderQueue();if(tab==='all')renderAll()}
-function setTab(t){tab=t;$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+t));render()}
+function render(){counts();if(section==='posts'){XP.render(tab);return}if(tab==='swipe')renderDeck();if(tab==='queue')renderQueue();if(tab==='all')renderAll()}
+function setTab(t){tab=t;hideReason();$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+(section==='posts'?'p':'')+t));render()}
+function setSection(s){section=s;try{localStorage.setItem('xr-section',s)}catch(e){}
+  history.replaceState(null,'',location.pathname+(s==='posts'?'#posts':''));closeSheet();
+  $$('.sections button').forEach(b=>{const on=b.dataset.section===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});setTab(tab)}
+$$('.sections button').forEach(b=>b.onclick=()=>setSection(b.dataset.section));
 $$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $$('[data-goto]').forEach(b=>b.onclick=()=>setTab(b.dataset.goto));
 $('#meBtn').onclick=e=>{e.stopPropagation();$('#meMenu').hidden=!$('#meMenu').hidden};
 document.addEventListener('click',e=>{if(!e.target.closest('.me'))$('#meMenu').hidden=true});
-$('#refreshBtn').onclick=async()=>{await load();render();toast('Up to date')};
+$('#refreshBtn').onclick=async()=>{await Promise.all([load(),XP.load()]);render();toast('Up to date')};
 
 
 /* ---------- media ---------- */
@@ -176,10 +183,10 @@ async function decide(status){
   await new Promise(res=>setTimeout(res,260));busy=false;render();
   const saved=await save(r.id,patch);
   if(!saved){Object.assign(r,prev);undoStack.pop();render();return}
-  counts();toast(status==='accepted'?'Added to queue':'Skipped',{label:'Undo',fn:undo});
+  counts();toast(status==='accepted'?'Added to queue':'Skipped',{label:'Undo',fn:undo});if(status==='rejected')askReason('x_replies',r.id,['Not my voice','Too generic','Too salesy','Wrong post'])
 }
 async function undo(){
-  const u=undoStack.pop();if(!u)return;const r=rows.find(x=>x.id===u.id);if(!r)return;
+  const u=undoStack.pop();if(!u)return;hideReason();const r=rows.find(x=>x.id===u.id);if(!r)return;
   const patch={status:'pending'};if(u.prev.reply_text!==r.reply_text)patch.reply_text=u.prev.reply_text;
   Object.assign(r,patch);front.unshift(r.id);if(tab!=='swipe')setTab('swipe');else render();
   const s=await save(r.id,patch);if(!s){toast('Undo failed');await load();render()}
@@ -191,7 +198,8 @@ document.addEventListener('keydown',e=>{
   if($('#app').hidden||!$('#sheet').hidden&&e.key!=='Escape')return;
   if(e.key==='Escape'){closeSheet();return}
   if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(tab==='swipe'){if(e.key==='ArrowRight'){e.preventDefault();decide('accepted')}else if(e.key==='ArrowLeft'){e.preventDefault();decide('rejected')}else if(e.key==='u'||e.key==='U'){e.preventDefault();undo()}}
+  if(section==='posts'){if(window.XP&&XP.key(e,tab))return}
+  else if(tab==='swipe'){if(e.key==='ArrowRight'){e.preventDefault();decide('accepted')}else if(e.key==='ArrowLeft'){e.preventDefault();decide('rejected')}else if(e.key==='u'||e.key==='U'){e.preventDefault();undo()}}
   if(e.key==='1')setTab('swipe');if(e.key==='2')setTab('queue');if(e.key==='3')setTab('all');
 });
 
@@ -202,7 +210,7 @@ function bindReplyEditor(ta,r,savedEl){
   ta.addEventListener('input',()=>{if(cc){const n=[...ta.value].length;cc.textContent=n+'/280';cc.classList.toggle('over',n>280)}clearTimeout(t);t=setTimeout(go,900)});
   ta.addEventListener('blur',()=>{clearTimeout(t);go()});
 }
-async function setStatus(r,status,extra={}){const prev=r.status;const s=await save(r.id,{status,...extra});if(s){toast(`Moved to ${status}`,prev!==status?{label:'Undo',fn:async()=>{await save(r.id,{status:prev});render()}}:null);render()}return s}
+async function setStatus(r,status,extra={}){const prev=r.status;const s=await save(r.id,{status,...extra});if(s){toast(`Moved to ${status}`,prev!==status?{label:'Undo',fn:async()=>{hideReason();await save(r.id,{status:prev});render()}}:null);render();if(status==='rejected'&&prev!=='rejected'&&$('#sheet').hidden)askReason('x_replies',r.id,['Not my voice','Too generic','Too salesy','Wrong post'])}return s}
 
 /* ---------- queue ---------- */
 function renderQueue(){
@@ -264,11 +272,29 @@ function openSheet(id){
   S.querySelector('#sheetClose').onclick=closeSheet;
   S.hidden=false;$('#sheetBg').hidden=false;
 }
-function closeSheet(){const a=document.activeElement;if(a&&a.blur)a.blur();$('#sheet').hidden=true;$('#sheetBg').hidden=true;if(tab==='all')renderAll()}
+function closeSheet(){const a=document.activeElement;if(a&&a.blur)a.blur();$('#sheet').hidden=true;$('#sheetBg').hidden=true;if(section==='posts'){if(window.XP)XP.render(tab)}else if(tab==='all')renderAll()}
 $('#sheetBg').onclick=closeSheet;
 
 /* refresh when returning to the app */
-document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&me&&!$('#app').hidden&&!document.activeElement.closest?.('textarea')){await load();render()}});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&me&&!$('#app').hidden&&!document.activeElement.closest?.('textarea,input')&&$('#sheet').hidden){await Promise.all([load(),XP.load()]);render()}});
+/* ---------- reason popover (optional note when skipping) ---------- */
+let reasonCtx=null;
+function hideReason(){reasonCtx=null;$('#reason').hidden=true}
+function askReason(table,id,chips){
+  reasonCtx={table,id};const R=$('#reason'),inp=$('#reasonInput');inp.value='';
+  $('#reasonChips').innerHTML=(chips||[]).map(c=>`<button type="button" class="rchip">${esc(c)}</button>`).join('');
+  $$('#reasonChips .rchip').forEach(b=>b.onclick=()=>{inp.value=b.textContent;inp.focus()});
+  R.hidden=false;R.classList.remove('in');void R.offsetWidth;R.classList.add('in');
+}
+async function submitReason(){
+  if(!reasonCtx)return;const {table,id}=reasonCtx,v=$('#reasonInput').value.trim();hideReason();if(!v)return;
+  const {data,error}=await sb.from(table).update({reject_reason:v}).eq('id',id).select();
+  if(error||!data||!data.length){toast('Could not save reason');return}
+  const arr=table==='x_posts'?XP.rows():rows;const i=arr.findIndex(r=>r.id===id);if(i>=0)arr[i]=data[0];toast('Reason saved');
+}
+$('#reasonSkip').onclick=hideReason;$('#reasonSubmit').onclick=submitReason;
+$('#reasonInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitReason()}else if(e.key==='Escape'){e.stopPropagation();hideReason()}});
+XP.init({sb,$,$$,esc,toast,ICON,fmtN,ago,full,initials,askReason,hideReason,closeSheet,setTab,getTab:()=>tab,getSection:()=>section,render,C});
 // expose for tests
 window.__xr={get rows(){return rows},load,render,front:id=>{front.unshift(id);render()}};
 })();
