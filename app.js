@@ -97,7 +97,7 @@ function mediaHTML(r,mode){
   const m=mediaOf(r);if(!m.length)return'';
   if(mode==='thumbs')return `<div class="mthumbs">${m.slice(0,4).map((x,i)=>`<span class="mthumb">${x.preview_url?`<img src="${esc(x.preview_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}${x.type!=='photo'?`<i class="play sm">${PLAY}</i>`:''}${i===3&&m.length>4?`<i class="more">+${m.length-4}</i>`:''}</span>`).join('')}</div>`;
   const n=Math.min(m.length,4),cls=m.length===1?'one':'g'+n;
-  return `<div class="media ${cls} ${mode}" data-n="${m.length}">`+m.slice(0,4).map((x,i)=>{
+  return `<div class="media ${cls} m-${mode}" data-n="${m.length}">`+m.slice(0,4).map((x,i)=>{
     const badge=x.type==='photo'?'':`<i class="play">${PLAY}</i>${x.type==='animated_gif'?'<i class="gif">GIF</i>':''}`;
     const src=x.source==='quoted'?'<i class="src">Quoted post</i>':x.source==='link'?'<i class="src">Link preview</i>':'';
     const more=i===3&&m.length>4?`<i class="more">+${m.length-4}</i>`:'';
@@ -246,8 +246,8 @@ function openSheet(id){
   S.innerHTML=`<div class="sheet-head">${avatar(r)}<div class="who"><div class="nm">${esc(r.author_name)}</div><div class="hd">@${esc(r.author_handle)} · ${esc(full(r.posted_at))}</div></div><button class="icon-btn" id="sheetClose" aria-label="Close">${ICON.close}</button></div>
   <div class="sheet-body">
     <div class="chips" style="padding:0">${catChip(r)}${mediaChip(r)}${statusPill(r)}</div>
-    <div class="post-body">${esc(r.post_text)}</div>
     ${mediaHTML(r,'sheet')}
+    <div class="post-body">${esc(r.post_text)}</div>
     ${r.gist?`<div class="gist">${esc(r.gist)}</div>`:''}
     <div class="post-meta" style="padding:0;border:0"><div class="stats"><span>${ICON.eye}${fmtN(r.views)}</span><span>${ICON.heart}${fmtN(r.likes)}</span><span>${ICON.chat}${fmtN(r.replies)}</span></div><a class="open-x" href="${esc(r.post_url)}" target="_blank" rel="noopener">Open on X ${ICON.x}</a></div>
     <dl class="kv">${r.decided_at?`<dt>Decided</dt><dd>${esc(full(r.decided_at))}</dd>`:''}${r.pushed_at?`<dt>Pushed</dt><dd>${esc(full(r.pushed_at))}${r.pushed_reply_url?` · <a href="${esc(r.pushed_reply_url)}" target="_blank" rel="noopener">View reply</a>`:''}</dd>`:''}${r.push_error?`<dt>Push error</dt><dd style="color:var(--red)">${esc(r.push_error)}</dd>`:''}<dt>Batch</dt><dd>${esc(r.batch||'')}</dd></dl>
@@ -270,5 +270,5 @@ $('#sheetBg').onclick=closeSheet;
 /* refresh when returning to the app */
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&me&&!$('#app').hidden&&!document.activeElement.closest?.('textarea')){await load();render()}});
 // expose for tests
-window.__xr={get rows(){return rows},load,render};
+window.__xr={get rows(){return rows},load,render,front:id=>{front.unshift(id);render()}};
 })();
