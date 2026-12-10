@@ -89,6 +89,39 @@ $('#meBtn').onclick=e=>{e.stopPropagation();$('#meMenu').hidden=!$('#meMenu').hi
 document.addEventListener('click',e=>{if(!e.target.closest('.me'))$('#meMenu').hidden=true});
 $('#refreshBtn').onclick=async()=>{await load();render();toast('Up to date')};
 
+
+/* ---------- media ---------- */
+const mediaOf=r=>Array.isArray(r.media)?r.media.filter(m=>m&&(m.preview_url||m.url)):[];
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>';
+function mediaHTML(r,mode){
+  const m=mediaOf(r);if(!m.length)return'';
+  if(mode==='thumbs')return `<div class="mthumbs">${m.slice(0,4).map((x,i)=>`<span class="mthumb">${x.preview_url?`<img src="${esc(x.preview_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}${x.type!=='photo'?`<i class="play sm">${PLAY}</i>`:''}${i===3&&m.length>4?`<i class="more">+${m.length-4}</i>`:''}</span>`).join('')}</div>`;
+  const n=Math.min(m.length,4),cls=m.length===1?'one':'g'+n;
+  return `<div class="media ${cls} ${mode}" data-n="${m.length}">`+m.slice(0,4).map((x,i)=>{
+    const badge=x.type==='photo'?'':`<i class="play">${PLAY}</i>${x.type==='animated_gif'?'<i class="gif">GIF</i>':''}`;
+    const src=x.source==='quoted'?'<i class="src">Quoted post</i>':x.source==='link'?'<i class="src">Link preview</i>':'';
+    const more=i===3&&m.length>4?`<i class="more">+${m.length-4}</i>`:'';
+    return `<button type="button" class="mitem" data-mi="${i}" aria-label="${x.type==='photo'?'View image':'Play video'}">${x.preview_url?`<img src="${esc(x.preview_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:''}${badge}${src}${more}</button>`}).join('')+'</div>';
+}
+function bindMedia(scope,r){
+  scope.querySelectorAll('.mitem').forEach(b=>b.onclick=e=>{e.stopPropagation();openViewer(r,+b.dataset.mi)});
+}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+function openViewer(r,i){
+  const m=mediaOf(r);viewer=m;const V=$('#viewer');
+  const x=m[i];const vid=x.type!=='photo'&&x.url;
+  V.innerHTML=`<button class="vclose" aria-label="Close">${ICON.close}</button>
+  ${m.length>1?`<button class="vnav prev" aria-label="Previous">‹</button><button class="vnav next" aria-label="Next">›</button><span class="vcount">${i+1} / ${m.length}</span>`:''}
+  <div class="vstage">${vid?`<video src="${esc(x.url)}" poster="${esc(x.preview_url||'')}" controls autoplay ${x.type==='animated_gif'?'loop muted playsinline':'playsinline'} preload="metadata"></video>`:`<img src="${esc(x.preview_url||x.url)}" alt="" referrerpolicy="no-referrer">`}</div>
+  <div class="vfoot">${x.source==='quoted'?'<span>From the quoted post</span>':x.source==='link'?`<span>Link preview${host(x.link)?': '+esc(host(x.link)):''}</span>`:'<span></span>'}${x.type!=='photo'&&!x.url?`<a href="${esc(r.post_url)}" target="_blank" rel="noopener">Watch on X ${ICON.x}</a>`:''}<a href="${esc(r.post_url)}" target="_blank" rel="noopener">Open post on X ${ICON.x}</a></div>`;
+  V.hidden=false;
+  V.onclick=e=>{if(e.target===V||e.target.classList.contains('vstage'))closeViewer()};
+  V.querySelector('.vclose').onclick=closeViewer;
+  const pv=V.querySelector('.prev'),nx=V.querySelector('.next');
+  if(pv){pv.onclick=e=>{e.stopPropagation();openViewer(r,(i-1+m.length)%m.length)};nx.onclick=e=>{e.stopPropagation();openViewer(r,(i+1)%m.length)}}
+}
+function closeViewer(){const V=$('#viewer');const v=V.querySelector('video');if(v)v.pause();V.hidden=true;V.innerHTML=''}
+
 /* ---------- swipe ---------- */
 function pendingList(){
   let p=rows.filter(r=>r.status==='pending'&&(swipeF==='all'||r.category===swipeF));
@@ -99,7 +132,8 @@ function cardHTML(r){
   const txt=replyOf(r);
   return `<div class="card-head">${avatar(r)}<div class="who"><div class="nm">${esc(r.author_name||r.author_handle)}</div><div class="hd">@${esc(r.author_handle)} · <span title="${esc(full(r.posted_at))}">${esc(ago(r.posted_at))}</span></div></div></div>
   <div class="chips">${catChip(r)}${mediaChip(r)}</div>
-  <div class="post-body">${esc(r.post_text||r.gist||'')}</div>
+  <div class="post-wrap"><div class="post-body">${esc(r.post_text||r.gist||'')}</div>
+  ${mediaHTML(r,'swipe')}</div>
   <div class="post-meta"><div class="stats"><span title="Views">${ICON.eye}${fmtN(r.views)}</span><span title="Likes">${ICON.heart}${fmtN(r.likes)}</span><span title="Replies">${ICON.chat}${fmtN(r.replies)}</span></div><a class="open-x" href="${esc(r.post_url)}" target="_blank" rel="noopener">Open on X ${ICON.x}</a></div>
   <div class="reply-box"><div class="reply-label"><span>Your reply</span><span class="cc">${[...txt].length}/280</span></div><textarea class="reply" rows="3" data-id="${r.id}" aria-label="Reply text">${esc(txt)}</textarea></div>
   <div class="stamp yes">REPLY</div><div class="stamp no">SKIP</div>`;
@@ -112,18 +146,18 @@ function renderDeck(){
   $('#deckEmpty').hidden=!!list.length;
   $('#deckEmptyText').textContent=swipeF==='all'?'No pending posts left to review.':`No pending ${swipeF==='build'?'builds':'targets'}.`;
   deck.innerHTML='';
-  list.slice(0,3).reverse().forEach((r,i,a)=>{const el=document.createElement('article');const depth=a.length-1-i;el.className='card'+(depth===1?' behind':depth===2?' behind2':'');el.dataset.id=r.id;el.innerHTML=cardHTML(r);deck.appendChild(el);if(depth===0)bindCard(el,r)});
+  list.slice(0,3).reverse().forEach((r,i,a)=>{const el=document.createElement('article');const depth=a.length-1-i;el.className='card'+(depth===1?' behind':depth===2?' behind2':'');el.dataset.id=r.id;el.innerHTML=cardHTML(r);deck.appendChild(el);if(depth===0)bindCard(el,r);bindMedia(el,r)});
 }
 function bindCard(el,r){
   const ta=el.querySelector('.reply'),cc=el.querySelector('.cc');
   ta.addEventListener('input',()=>{drafts[r.id]=ta.value;const n=[...ta.value].length;cc.textContent=n+'/280';cc.classList.toggle('over',n>280)});
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();decide('accepted')}});
   let sx=0,sy=0,dx=0,dy=0,pid=null,drag=false;const yes=el.querySelector('.stamp.yes'),no=el.querySelector('.stamp.no');
-  el.addEventListener('pointerdown',e=>{if(busy||e.button>0||e.target.closest('textarea,a,button'))return;sx=e.clientX;sy=e.clientY;dx=dy=0;pid=e.pointerId;drag=false});
+  el.addEventListener('pointerdown',e=>{if(busy||e.button>0||e.target.closest('textarea,a'))return;sx=e.clientX;sy=e.clientY;dx=dy=0;pid=e.pointerId;drag=false});
   el.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;dx=e.clientX-sx;dy=e.clientY-sy;
     if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;el.setPointerCapture(pid);el.classList.remove('anim');const s=getSelection();s&&s.removeAllRanges()}else if(Math.abs(dy)>12){pid=null;return}else return}
     e.preventDefault();el.style.transform=`translate(${dx}px,${dy*.15}px) rotate(${dx/18}deg)`;const p=Math.min(1,Math.abs(dx)/110);yes.style.opacity=dx>0?p:0;no.style.opacity=dx<0?p:0});
-  const end=e=>{if(pid!==e.pointerId)return;pid=null;if(!drag)return;drag=false;const th=Math.min(120,el.offsetWidth*.28);
+  const end=e=>{if(pid!==e.pointerId)return;pid=null;if(!drag){const mi=e.type==='pointerup'&&e.target.closest('.mitem');if(mi)openViewer(r,+mi.dataset.mi);return}drag=false;const th=Math.min(120,el.offsetWidth*.28);
     if(e.type!=='pointercancel'&&Math.abs(dx)>th)decide(dx>0?'accepted':'rejected');else{el.classList.add('anim');el.style.transform='';yes.style.opacity=no.style.opacity=0}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
@@ -152,6 +186,7 @@ async function undo(){
 $('#btnAccept').onclick=()=>decide('accepted');$('#btnReject').onclick=()=>decide('rejected');$('#btnUndo').onclick=undo;
 $$('#swipeFilter button').forEach(b=>b.onclick=()=>{swipeF=b.dataset.f;$$('#swipeFilter button').forEach(x=>x.classList.toggle('on',x===b));renderDeck()});
 document.addEventListener('keydown',e=>{
+  if(!$('#viewer').hidden){if(e.key==='Escape')closeViewer();else if(e.key==='ArrowLeft')$('#viewer .prev')?.click();else if(e.key==='ArrowRight')$('#viewer .next')?.click();return}
   if($('#app').hidden||!$('#sheet').hidden&&e.key!=='Escape')return;
   if(e.key==='Escape'){closeSheet();return}
   if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -179,10 +214,13 @@ function renderQueue(){
   q.forEach(r=>{const el=document.createElement('div');el.className='qcard';el.dataset.id=r.id;const txt=r.reply_text||'';
     el.innerHTML=`<div class="card-head">${avatar(r,'sm')}<div class="who"><div class="nm">${esc(r.author_name)}</div><div class="hd">@${esc(r.author_handle)} · ${esc(ago(r.posted_at))}</div></div><a class="open-x" href="${esc(r.post_url)}" target="_blank" rel="noopener">${ICON.x}</a></div>
     <div class="excerpt" title="Tap to expand">${esc(r.post_text||r.gist)}</div>
+    ${mediaHTML(r,'thumbs')}
     ${r.push_error?`<div class="err-note">Last push failed: ${esc(r.push_error)}</div>`:''}
     <div class="reply-box"><div class="reply-label"><span>Reply</span><span class="cc">${[...txt].length}/280</span></div><textarea class="reply" rows="3" aria-label="Reply text">${esc(txt)}</textarea></div>
     <div class="qactions"><span class="saved">Saved</span><button class="btn sm" data-a="pending">Back to pending</button><button class="btn sm danger" data-a="rejected">Reject</button></div>`;
     el.querySelector('.excerpt').onclick=e=>e.currentTarget.classList.toggle('open');
+    bindMedia(el,r);
+    el.querySelectorAll('.mthumb').forEach((t,i)=>t.onclick=()=>openViewer(r,i));
     bindReplyEditor(el.querySelector('.reply'),r,el.querySelector('.saved'));
     el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>setStatus(r,b.dataset.a));
     L.appendChild(el)});
@@ -208,6 +246,7 @@ function openSheet(id){
   <div class="sheet-body">
     <div class="chips" style="padding:0">${catChip(r)}${mediaChip(r)}${statusPill(r)}</div>
     <div class="post-body">${esc(r.post_text)}</div>
+    ${mediaHTML(r,'sheet')}
     ${r.gist?`<div class="gist">${esc(r.gist)}</div>`:''}
     <div class="post-meta" style="padding:0;border:0"><div class="stats"><span>${ICON.eye}${fmtN(r.views)}</span><span>${ICON.heart}${fmtN(r.likes)}</span><span>${ICON.chat}${fmtN(r.replies)}</span></div><a class="open-x" href="${esc(r.post_url)}" target="_blank" rel="noopener">Open on X ${ICON.x}</a></div>
     <dl class="kv">${r.decided_at?`<dt>Decided</dt><dd>${esc(full(r.decided_at))}</dd>`:''}${r.pushed_at?`<dt>Pushed</dt><dd>${esc(full(r.pushed_at))}${r.pushed_reply_url?` · <a href="${esc(r.pushed_reply_url)}" target="_blank" rel="noopener">View reply</a>`:''}</dd>`:''}${r.push_error?`<dt>Push error</dt><dd style="color:var(--red)">${esc(r.push_error)}</dd>`:''}<dt>Batch</dt><dd>${esc(r.batch||'')}</dd></dl>
@@ -219,6 +258,7 @@ function openSheet(id){
     <span class="saved" style="margin:0">Saved</span>
   </div>`;
   bindReplyEditor(S.querySelector('.reply'),r,S.querySelector('.saved'));
+  bindMedia(S,r);
   S.querySelectorAll('.status-pick button').forEach(b=>b.onclick=async()=>{const ta=S.querySelector('.reply');const extra=ta.value.trim()&&ta.value.trim()!==r.reply_text?{reply_text:ta.value.trim()}:{};if(b.dataset.s===r.status&&!extra.reply_text)return;if(b.dataset.s==='pushed'&&!confirm('Mark as pushed? Only do this if the reply is already live on X.'))return;const s=await setStatus(r,b.dataset.s,extra);if(s)openSheet(r.id)});
   S.querySelector('#sheetClose').onclick=closeSheet;
   S.hidden=false;$('#sheetBg').hidden=false;
