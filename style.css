@@ -253,3 +253,12 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
 .post-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .post-wrap .post-body{flex:0 1 auto;min-height:64px}
 .post-wrap .media{flex:0 1000 auto}
+
+/* keep media inside the post box */
+.post-wrap{overflow:hidden}
+.post-wrap .post-body{flex:1 1 auto;min-height:56px}
+.post-wrap .media.swipe{flex:0 1 auto;min-height:96px;height:clamp(120px,26vh,240px)}
+.post-wrap .media.swipe.one{height:auto;min-height:0}
+.post-wrap .media.swipe.one .mitem{max-height:clamp(120px,28vh,260px)}
+.post-wrap .media.swipe.one img{max-height:clamp(120px,28vh,260px)}
+.sheet-body>*{flex-shrink:0}
