@@ -16,6 +16,19 @@ const XI={
 const textOf=r=>drafts[r.id]??r.post_text??r.text??'';
 const cnt=s=>[...s].length;
 const srcInfo=u=>{const m=/x\.com\/([^/]+)\/status\//.exec(u||'');return m?{label:'@'+m[1]+"'s post",ok:true}:{label:u?'Trend page on X':'',ok:!!u}};
+const imgs=r=>Array.isArray(r.media)?r.media.filter(m=>m&&m.url):[];
+function mediaGrid(r){
+  const m=imgs(r).slice(0,4);if(!m.length)return'';
+  return `<div class="xmedia n${m.length}" data-n="${m.length}">`+m.map((x,i)=>`<button type="button" class="xm" data-mi="${i}" aria-label="Open image ${i+1} full size"><img src="${K.esc(x.url)}" alt="${K.esc(x.alt||'')}" loading="lazy" draggable="false"></button>`).join('')+'</div>'}
+function openImg(r,i){
+  const m=imgs(r),V=K.$('#viewer');if(!m.length)return;i=(i+m.length)%m.length;const x=m[i];
+  V.innerHTML=`<button class="vclose" aria-label="Close">${K.ICON.close}</button>${m.length>1?`<button class="vnav prev" aria-label="Previous">‹</button><button class="vnav next" aria-label="Next">›</button><span class="vcount">${i+1} / ${m.length}</span>`:''}
+  <div class="vstage"><img src="${K.esc(x.url)}" alt="${K.esc(x.alt||'')}"></div><div class="vfoot"><span>${K.esc(x.alt||'')}</span></div>`;
+  V.hidden=false;V.onclick=e=>{if(e.target===V||e.target.classList.contains('vstage')){V.hidden=true;V.innerHTML=''}};
+  V.querySelector('.vclose').onclick=()=>{V.hidden=true;V.innerHTML=''};
+  const pv=V.querySelector('.prev'),nx=V.querySelector('.next');if(pv){pv.onclick=e=>{e.stopPropagation();openImg(r,i-1)};nx.onclick=e=>{e.stopPropagation();openImg(r,i+1)}}}
+function bindMedia(scope,r){scope.querySelectorAll('.xm').forEach(b=>{b.onclick=e=>{e.stopPropagation();openImg(r,+b.dataset.mi)};b.addEventListener('pointerdown',e=>e.stopPropagation())})}
+const hasImg=r=>imgs(r).length>0;
 const noMedia=r=>!r.media_note||/^(none|text|no media|n\/a)$/i.test(r.media_note.trim());
 const pill=r=>r.status==='error'?'<span class="pill error">Failed</span>':`<span class="pill ${r.status}">${r.status==='pushed'?'Posted':r.status[0].toUpperCase()+r.status.slice(1)}</span>`;
 function avatarHTML(){const m=ME(),ini=(m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('')||'?').toUpperCase();
@@ -24,7 +37,8 @@ function xpost(r,o={}){
   const m=ME(),txt=textOf(r);
   return `<div class="xpost${o.compact?' compact':''}"><div class="xav">${avatarHTML()}</div><div class="xmain">
    <div class="xh"><span class="xn">${K.esc(m.name)}</span>${m.verified?BADGE:''}<span class="xu">@${K.esc(m.handle)}</span><span class="xd">· now</span><span class="xdots">${XI.dots}</span></div>
-   <div class="xtext" data-id="${r.id}" ${o.edit?'tabindex="0" role="textbox" aria-label="Post text, tap to edit" title="Tap to edit"':''}>${K.esc(txt)||'<span class="muted">Empty post</span>'}</div>
+   <div class="xtext" data-id="${r.id}" ${o.edit?'tabindex="0" role="textbox" aria-label="Post text, tap to edit" title="Tap to edit"':''}>${K.esc(txt)||(hasImg(r)?'<span class="muted">Add a caption (optional)</span>':'<span class="muted">Empty post</span>')}</div>
+   ${mediaGrid(r)}
    <div class="xicons" aria-hidden="true"><span>${XI.reply}</span><span>${XI.repost}</span><span>${XI.like}</span><span>${XI.views}</span><span class="r"><i>${XI.save}</i><i>${XI.share}</i></span></div>
   </div></div>`}
 function trendBox(r){
@@ -35,7 +49,7 @@ function trendBox(r){
    ${r.why?`<div class="tb-row"><span class="tb-k">Why</span><span class="tb-v">${K.esc(r.why)}</span></div>`:''}
    ${noMedia(r)?'':`<div class="mnote">${K.ICON.media}<span><b>Needs:</b> ${K.esc(r.media_note)}</span></div>`}
   </div>`}
-const chipRow=r=>`<span class="chip build">${K.esc(r.trend||'Trend')}</span>${noMedia(r)?'':`<span class="chip warn">${K.ICON.media}Needs media</span>`}`;
+const chipRow=r=>`<span class="chip build">${K.esc(r.trend||'Trend')}</span>${hasImg(r)?`<span class="chip img">${K.ICON.media}${imgs(r).length>1?imgs(r).length+' images':'Image'}</span>`:''}${noMedia(r)?'':`<span class="chip warn">${K.ICON.media}Needs media</span>`}`;
 
 /* ---------- data ---------- */
 async function load(){
@@ -58,20 +72,20 @@ function counts(active){
 function render(tab){counts(true);if(tab==='swipe')renderDeck();if(tab==='queue')renderQueue();if(tab==='all')renderAll()}
 
 /* ---------- swipe ---------- */
-function pendingList(){return rows.filter(r=>r.status==='pending'&&(swipeF==='all'||(swipeF==='text'?noMedia(r):!noMedia(r)))).sort((a,b)=>{const fi=id=>{const i=front.indexOf(id);return i<0?1e9:i};return fi(a.id)-fi(b.id)||new Date(a.created_at)-new Date(b.created_at)})}
+function pendingList(){return rows.filter(r=>r.status==='pending'&&(swipeF==='all'||(swipeF==='text'?noMedia(r)&&!hasImg(r):swipeF==='images'?hasImg(r):!noMedia(r)))).sort((a,b)=>{const fi=id=>{const i=front.indexOf(id);return i<0?1e9:i};const sk=r=>r.skipped_at?new Date(r.skipped_at).getTime():0;return fi(a.id)-fi(b.id)||sk(a)-sk(b)||new Date(a.created_at)-new Date(b.created_at)||(a.id<b.id?-1:1)})}
 function cardHTML(r){
   const n=cnt(textOf(r));
   return `<div class="chips pchips">${chipRow(r)}</div>
   <div class="post-wrap xwrap">${xpost(r,{edit:true})}${trendBox(r)}</div>
   <div class="reply-box xfoot"><div class="reply-label"><span>Tap the post text to edit</span><span class="cc${n>280?' over':''}">${n}/280</span></div></div>
-  <div class="stamp yes">POST</div><div class="stamp no">SKIP</div>`}
+  <div class="stamp yes">POST</div><div class="stamp no">SKIP</div><div class="stamp later">LATER</div>`}
 function renderDeck(){
   const list=pendingList(),deck=K.$('#pDeck');
-  K.$('#pSwipeLeft').textContent=list.length;K.$('#pBtnUndo').disabled=!undoStack.length;K.$('#pBtnAccept').disabled=K.$('#pBtnReject').disabled=!list.length;
+  K.$('#pSwipeLeft').textContent=list.length;K.$('#pBtnUndo').disabled=!undoStack.length;K.$('#pBtnAccept').disabled=K.$('#pBtnReject').disabled=!list.length;K.$('#pBtnSkip').disabled=list.length<2;
   K.$('#pDeckEmpty').hidden=!!list.length;
-  K.$('#pDeckEmptyText').textContent=swipeF==='all'?'No pending post drafts left to review.':swipeF==='text'?'No pending text-only drafts.':'No pending drafts that need media.';
+  K.$('#pDeckEmptyText').textContent=swipeF==='all'?'No pending post drafts left to review.':swipeF==='text'?'No pending text-only drafts.':swipeF==='images'?'No pending image posts.':'No pending drafts that need media.';
   deck.innerHTML='';editing=null;
-  list.slice(0,3).reverse().forEach((r,i,a)=>{const el=document.createElement('article');const depth=a.length-1-i;el.className='card pcard'+(depth===1?' behind':depth===2?' behind2':'');el.dataset.id=r.id;el.innerHTML=cardHTML(r);deck.appendChild(el);if(depth===0)bindCard(el,r)});
+  list.slice(0,3).reverse().forEach((r,i,a)=>{const el=document.createElement('article');const depth=a.length-1-i;el.className='card pcard'+(depth===1?' behind':depth===2?' behind2':'');el.dataset.id=r.id;el.innerHTML=cardHTML(r);deck.appendChild(el);if(depth===0)bindCard(el,r);bindMedia(el,r)});
 }
 function startEdit(el,r){
   const t=el.querySelector('.xtext');if(!t||editing)return;editing=r.id;
@@ -80,18 +94,21 @@ function startEdit(el,r){
   const cc=el.querySelector('.cc');
   ta.addEventListener('input',()=>{drafts[r.id]=ta.value;fit();const n=cnt(ta.value);if(cc){cc.textContent=n+'/280';cc.classList.toggle('over',n>280)}});
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();decide('accepted')}else if(e.key==='Escape'){e.stopPropagation();ta.blur()}});
-  ta.addEventListener('blur',()=>{editing=null;const d=document.createElement('div');d.className='xtext';d.dataset.id=r.id;d.tabIndex=0;d.setAttribute('role','textbox');d.title='Tap to edit';d.textContent=textOf(r)||'';if(!textOf(r))d.innerHTML='<span class="muted">Empty post</span>';if(ta.isConnected)ta.replaceWith(d)});
+  ta.addEventListener('blur',()=>{editing=null;const d=document.createElement('div');d.className='xtext';d.dataset.id=r.id;d.tabIndex=0;d.setAttribute('role','textbox');d.title='Tap to edit';d.textContent=textOf(r)||'';if(!textOf(r))d.innerHTML=hasImg(r)?'<span class="muted">Add a caption (optional)</span>':'<span class="muted">Empty post</span>';if(ta.isConnected)ta.replaceWith(d)});
 }
 function bindCard(el,r){
-  let sx=0,sy=0,dx=0,dy=0,pid=null,drag=false;const yes=el.querySelector('.stamp.yes'),no=el.querySelector('.stamp.no');
+  let sx=0,sy=0,dx=0,dy=0,pid=null,drag=false,up=false;const yes=el.querySelector('.stamp.yes'),no=el.querySelector('.stamp.no'),later=el.querySelector('.stamp.later');
+  /* swipe up = skip for now. Only when the drag starts on the post preview (CSS: .pcard .xpost has touch-action:none); a vertical drag on the trend details below still scrolls them. */
+  let inPost=false;const canUp=()=>inPost;
   el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('xtext')){e.preventDefault();startEdit(el,r)}});
-  el.addEventListener('pointerdown',e=>{if(busy||e.button>0||e.target.closest('textarea,a'))return;sx=e.clientX;sy=e.clientY;dx=dy=0;pid=e.pointerId;drag=false});
+  el.addEventListener('pointerdown',e=>{if(busy||e.button>0||e.target.closest('textarea,a'))return;sx=e.clientX;sy=e.clientY;dx=dy=0;pid=e.pointerId;drag=false;up=false;inPost=!!e.target.closest('.xpost')});
   el.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;dx=e.clientX-sx;dy=e.clientY-sy;
-    if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;el.setPointerCapture(pid);el.classList.remove('anim');const s=getSelection();s&&s.removeAllRanges()}else if(Math.abs(dy)>12){pid=null;return}else return}
-    e.preventDefault();el.style.transform=`translate(${dx}px,${dy*.15}px) rotate(${dx/18}deg)`;const p=Math.min(1,Math.abs(dx)/110);yes.style.opacity=dx>0?p:0;no.style.opacity=dx<0?p:0});
+    if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;el.setPointerCapture(pid);el.classList.remove('anim');const s=getSelection();s&&s.removeAllRanges()}else if(dy<-12&&-dy>Math.abs(dx)*1.5&&canUp()&&!e.target.closest('textarea')){drag=true;up=true;el.setPointerCapture(pid);el.classList.remove('anim');const s=getSelection();s&&s.removeAllRanges()}else if(Math.abs(dy)>12){pid=null;return}else return}
+    e.preventDefault();if(up){el.style.transform=`translate(${dx*.3}px,${Math.min(0,dy)}px)`;if(later)later.style.opacity=Math.min(1,-dy/90);return}el.style.transform=`translate(${dx}px,${dy*.15}px) rotate(${dx/18}deg)`;const p=Math.min(1,Math.abs(dx)/110);yes.style.opacity=dx>0?p:0;no.style.opacity=dx<0?p:0});
   const end=e=>{if(pid!==e.pointerId)return;pid=null;
     if(!drag){if(e.type==='pointerup'&&e.target.closest('.xtext'))startEdit(el,r);return}
-    drag=false;const th=Math.min(120,el.offsetWidth*.28);
+    drag=false;if(up){up=false;if(later)later.style.opacity=0;if(e.type!=='pointercancel'&&dy<-90)decide('skip');else{el.classList.add('anim');el.style.transform=''}return}
+    const th=Math.min(120,el.offsetWidth*.28);
     if(e.type!=='pointercancel'&&Math.abs(dx)>th)decide(dx>0?'accepted':'rejected');else{el.classList.add('anim');el.style.transform='';yes.style.opacity=no.style.opacity=0}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
@@ -99,23 +116,27 @@ async function decide(status){
   if(busy)return;const el=K.$('#pDeck .card:last-child');if(!el)return;const r=rows.find(x=>x.id===el.dataset.id);if(!r)return;
   const ta=el.querySelector('textarea.xedit');if(ta)drafts[r.id]=ta.value;
   const txt=(textOf(r)||'').trim();
-  if(status==='accepted'&&!txt){K.toast('Write the post first');return}
-  busy=true;const prev={status:r.status,post_text:r.post_text};
-  el.classList.add('anim');const dir=status==='accepted'?1:-1;el.style.transform=`translate(${dir*(el.offsetWidth*1.4)}px,30px) rotate(${dir*22}deg)`;el.style.opacity='0';
-  el.querySelector(status==='accepted'?'.stamp.yes':'.stamp.no').style.opacity=1;
+  const skip=status==='skip';
+  if(status==='accepted'&&!txt&&!hasImg(r)){K.toast('Write the post first');return}
+  if(skip&&pendingList().length<2){K.toast('This is the only card left');return}
+  busy=true;const prev={status:r.status,post_text:r.post_text,skipped_at:r.skipped_at||null};
+  el.classList.add('anim');const dir=status==='accepted'?1:-1;
+  el.style.transform=skip?`translate(0,${-(el.offsetHeight*1.1)}px)`:`translate(${dir*(el.offsetWidth*1.4)}px,30px) rotate(${dir*22}deg)`;el.style.opacity='0';
+  el.querySelector(skip?'.stamp.later':status==='accepted'?'.stamp.yes':'.stamp.no').style.opacity=1;
   const nb=el.previousElementSibling;if(nb){nb.classList.add('anim');nb.classList.remove('behind')}
-  const patch={status};if(txt!==(r.post_text||''))patch.post_text=txt;
-  Object.assign(r,patch);delete drafts[r.id];front=front.filter(x=>x!==r.id);
-  undoStack.push({id:r.id,prev});if(undoStack.length>50)undoStack.shift();
+  const patch=skip?{skipped_at:new Date().toISOString()}:{status};if(!skip&&txt!==(r.post_text||''))patch.post_text=txt;
+  Object.assign(r,patch);if(!skip||!ta)delete drafts[r.id];front=front.filter(x=>x!==r.id);
+  undoStack.push({id:r.id,prev,skip});if(undoStack.length>50)undoStack.shift();
   await new Promise(res=>setTimeout(res,260));busy=false;K.render();
   const saved=await save(r.id,patch);
   if(!saved){Object.assign(r,prev);undoStack.pop();K.render();return}
-  counts(true);K.toast(status==='accepted'?'Queued to post':'Skipped',{label:'Undo',fn:undo});
+  counts(true);K.toast(skip?'Skipped for now, back at the end':status==='accepted'?'Queued to post':'Skipped',{label:'Undo',fn:undo});
   if(status==='rejected')K.askReason('x_posts',r.id,['Not my voice','Too salesy','Boring','Wrong topic','Needs real numbers']);
 }
 async function undo(){
   const u=undoStack.pop();if(!u)return;const r=rows.find(x=>x.id===u.id);if(!r)return;K.hideReason();
-  const patch={status:'pending'};if((u.prev.post_text||'')!==(r.post_text||''))patch.post_text=u.prev.post_text;
+  const patch={};if(!u.skip)patch.status='pending';if((u.prev.post_text||'')!==(r.post_text||''))patch.post_text=u.prev.post_text;
+  if((u.prev.skipped_at||null)!==(r.skipped_at||null))patch.skipped_at=u.prev.skipped_at||null;
   Object.assign(r,patch);front.unshift(r.id);if(K.getTab()!=='swipe')K.setTab('swipe');else K.render();
   const s=await save(r.id,patch);if(!s){K.toast('Undo failed');await load();K.render()}
 }
@@ -123,6 +144,7 @@ function key(e,tab){
   if(tab!=='swipe')return false;
   if(e.key==='ArrowRight'){e.preventDefault();decide('accepted');return true}
   if(e.key==='ArrowLeft'){e.preventDefault();decide('rejected');return true}
+  if(e.key==='ArrowDown'||e.key==='s'||e.key==='S'){e.preventDefault();decide('skip');return true}
   if(e.key==='u'||e.key==='U'){e.preventDefault();undo();return true}
   return false;
 }
@@ -156,7 +178,7 @@ function renderQueue(){
     ${r.status==='error'?`<div class="err-note">Posting failed: ${K.esc(r.error||'unknown error')}</div>`:''}
     <div class="reply-box"><div class="reply-label"><span>Edit post</span><span class="cc">${cnt(txt)}/280</span></div><textarea class="reply" rows="3" aria-label="Post text">${K.esc(txt)}</textarea></div>
     <div class="qactions"><span class="saved">Saved</span>${r.status==='error'?'<button class="btn sm" data-a="accepted">Retry</button>':''}<button class="btn sm" data-a="pending">Back to pending</button><button class="btn sm danger" data-a="rejected">Reject</button></div>`;
-    bindEditor(el.querySelector('.reply'),r,el.querySelector('.saved'));
+    bindEditor(el.querySelector('.reply'),r,el.querySelector('.saved'));bindMedia(el,r);
     el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>setStatus(r,b.dataset.a));
     L.appendChild(el)});
 }
@@ -166,7 +188,7 @@ function renderAll(){
   const qq=query.toLowerCase();
   const list=rows.filter(r=>(statusF==='all'||r.status===statusF)&&(!qq||[r.text,r.post_text,r.trend,r.why].join(' ').toLowerCase().includes(qq)));
   const tb=K.$('#pAllTable tbody');K.$('#pAllEmpty').hidden=!!list.length;
-  tb.innerHTML=list.map(r=>`<tr data-id="${r.id}"><td><div class="clamp2 pdraft">${K.esc(r.post_text||r.text)}</div><div class="muted small-t show-sm">${K.esc(r.trend||'')}</div>${r.status==='pushed'&&r.posted_url?`<a href="${K.esc(r.posted_url)}" target="_blank" rel="noopener" class="open-x" onclick="event.stopPropagation()">View post ${K.ICON.x}</a>`:''}${r.status==='rejected'&&r.reject_reason?`<div class="muted small-t">Reason: ${K.esc(r.reject_reason)}</div>`:''}</td>
+  tb.innerHTML=list.map(r=>`<tr data-id="${r.id}"><td><div class="clamp2 pdraft">${hasImg(r)?`<img class="pthumb" src="${K.esc(imgs(r)[0].url)}" alt="">`:''}${K.esc(r.post_text||r.text)||'<span class="muted">(image only)</span>'}</div><div class="muted small-t show-sm">${K.esc(r.trend||'')}</div>${r.status==='pushed'&&r.posted_url?`<a href="${K.esc(r.posted_url)}" target="_blank" rel="noopener" class="open-x" onclick="event.stopPropagation()">View post ${K.ICON.x}</a>`:''}${r.status==='rejected'&&r.reject_reason?`<div class="muted small-t">Reason: ${K.esc(r.reject_reason)}</div>`:''}</td>
   <td class="hide-sm"><div class="clamp2">${K.esc(r.trend||'')}</div></td><td>${pill(r)}</td></tr>`).join('');
   tb.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>openSheet(tr.dataset.id));
 }
@@ -174,7 +196,7 @@ function bindAll(){
   K.$('#pq').addEventListener('input',e=>{query=e.target.value;renderAll()});
   K.$$('#pStatusFilter button').forEach(b=>b.onclick=()=>{statusF=b.dataset.s;K.$$('#pStatusFilter button').forEach(x=>x.classList.toggle('on',x===b));renderAll()});
   K.$$('#pSwipeFilter button').forEach(b=>b.onclick=()=>{swipeF=b.dataset.f;K.$$('#pSwipeFilter button').forEach(x=>x.classList.toggle('on',x===b));renderDeck()});
-  K.$('#pBtnAccept').onclick=()=>decide('accepted');K.$('#pBtnReject').onclick=()=>decide('rejected');K.$('#pBtnUndo').onclick=undo;
+  K.$('#pBtnAccept').onclick=()=>decide('accepted');K.$('#pBtnReject').onclick=()=>decide('rejected');K.$('#pBtnSkip').onclick=()=>decide('skip');K.$('#pBtnUndo').onclick=undo;
 }
 
 /* ---------- detail sheet ---------- */
@@ -194,7 +216,7 @@ function openSheet(id){
     <div class="status-pick">${['pending','accepted','pushed','rejected'].map(s=>`<button data-s="${s}" class="${r.status===s?'on':''}">${s==='pushed'?'Posted':s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
     <span class="saved" style="margin:0">Saved</span>
   </div>`;
-  bindEditor(S.querySelector('.reply'),r,S.querySelector('.saved'));
+  bindEditor(S.querySelector('.reply'),r,S.querySelector('.saved'));bindMedia(S,r);
   const rf=S.querySelector('.reason-field');if(rf)rf.addEventListener('blur',()=>{const v=rf.value.trim();if(v!==(r.reject_reason||''))save(r.id,{reject_reason:v||null})});
   S.querySelectorAll('.status-pick button').forEach(b=>b.onclick=async()=>{const ta=S.querySelector('.reply');const v=ta.value.trim();const extra=v&&v!==(r.post_text||'')?{post_text:v}:{};if(b.dataset.s===r.status&&!extra.post_text)return;if(b.dataset.s==='pushed'&&!confirm('Mark as posted? Only do this if the post is already live on X.'))return;const s=await setStatus(r,b.dataset.s,extra);if(s)openSheet(r.id)});
   S.querySelector('#sheetClose').onclick=K.closeSheet;

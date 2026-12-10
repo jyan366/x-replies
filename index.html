@@ -79,11 +79,11 @@
         </div>
       </div>
       <div class="actions">
-        <button class="round reject" id="btnReject" title="Skip (←)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="round reject" id="btnReject" title="Reject (←)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <button class="round undo" id="btnUndo" title="Undo (U)" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
         <button class="round accept" id="btnAccept" title="Queue reply (→)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
       </div>
-      <p class="kbd-hint">Swipe right to queue the reply, left to skip. On desktop use <kbd>←</kbd> <kbd>→</kbd> and <kbd>U</kbd> to undo.</p>
+      <p class="kbd-hint">Swipe right to queue the reply, left to skip. Swipe up or press <kbd>S</kbd> / <kbd>↓</kbd> to skip for now (it goes to the back of the pile, not rejected). On desktop use <kbd>←</kbd> <kbd>→</kbd> and <kbd>U</kbd> to undo.</p>
     </section>
 
     <!-- Queue -->
@@ -115,7 +115,7 @@
     <!-- Posts: swipe -->
     <section class="panel" id="p-pswipe" role="tabpanel">
       <div class="toolbar">
-        <div class="seg" id="pSwipeFilter"><button data-f="all" class="on">All</button><button data-f="text">Text only</button><button data-f="media">Needs media</button></div>
+        <div class="seg" id="pSwipeFilter"><button data-f="all" class="on">All</button><button data-f="images">Images</button><button data-f="text">Text only</button><button data-f="media">Needs media</button></div>
         <div class="pending-note"><b id="pSwipeLeft">0</b> pending</div>
       </div>
       <div class="deck-wrap">
@@ -128,10 +128,11 @@
       </div>
       <div class="actions">
         <button class="round reject" id="pBtnReject" title="Skip (←)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="round skip" id="pBtnSkip" title="Skip for now (S or ↓)" aria-label="Skip for now"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Skip for now</span></button>
         <button class="round undo" id="pBtnUndo" title="Undo (U)" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
         <button class="round accept" id="pBtnAccept" title="Queue post (→)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
       </div>
-      <p class="kbd-hint">Swipe right to queue the post, left to skip (you can add a reason). Tap the post text to edit it. On desktop use <kbd>←</kbd> <kbd>→</kbd> and <kbd>U</kbd> to undo.</p>
+      <p class="kbd-hint">Swipe right to queue the post, left to reject (you can add a reason). Tap the post text to edit it. On desktop use <kbd>←</kbd> <kbd>→</kbd> and <kbd>U</kbd> to undo.</p>
     </section>
 
     <!-- Posts: queue -->
