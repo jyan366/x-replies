@@ -21,6 +21,7 @@ const full=t=>t?new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',
 const initials=n=>(String(n||'?').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('')||'?').toUpperCase();
 const avatar=(r,cls='')=>{const u=r.author_avatar_url?r.author_avatar_url.replace('_normal.','_bigger.'):'';return u?`<img class="av ${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;av ${cls}&quot;>${esc(initials(r.author_name))}</div>'">`:`<div class="av ${cls}">${esc(initials(r.author_name))}</div>`};
 const catChip=r=>`<span class="chip ${r.category==='build'?'build':'target'}">${r.category==='build'?'Build':'Target'}</span>${r.post_type?`<span class="chip">${esc(r.post_type)}</span>`:''}`;
+const mediaChip=r=>r.media_note&&!/^(none|text|no media|n\/a)$/i.test(r.media_note.trim())?`<span class="chip">${ICON.media}${esc(r.media_note)}</span>`:'';
 const statusPill=r=>r.status==='accepted'&&r.push_error?`<span class="pill error">Push failed</span>`:`<span class="pill ${r.status}">${r.status[0].toUpperCase()+r.status.slice(1)}</span>`;
 const replyOf=r=>drafts[r.id]??r.reply_text??r.suggested_reply??'';
 let toastT;function toast(msg,action){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${action?'<button type="button">'+esc(action.label)+'</button>':''}`;if(action)t.querySelector('button').onclick=()=>{t.classList.remove('on');action.fn()};t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),action?5000:2600)}
@@ -97,7 +98,7 @@ function pendingList(){
 function cardHTML(r){
   const txt=replyOf(r);
   return `<div class="card-head">${avatar(r)}<div class="who"><div class="nm">${esc(r.author_name||r.author_handle)}</div><div class="hd">@${esc(r.author_handle)} · <span title="${esc(full(r.posted_at))}">${esc(ago(r.posted_at))}</span></div></div></div>
-  <div class="chips">${catChip(r)}${r.media_note?`<span class="chip">${ICON.media}${esc(r.media_note)}</span>`:''}</div>
+  <div class="chips">${catChip(r)}${mediaChip(r)}</div>
   <div class="post-body">${esc(r.post_text||r.gist||'')}</div>
   <div class="post-meta"><div class="stats"><span title="Views">${ICON.eye}${fmtN(r.views)}</span><span title="Likes">${ICON.heart}${fmtN(r.likes)}</span><span title="Replies">${ICON.chat}${fmtN(r.replies)}</span></div><a class="open-x" href="${esc(r.post_url)}" target="_blank" rel="noopener">Open on X ${ICON.x}</a></div>
   <div class="reply-box"><div class="reply-label"><span>Your reply</span><span class="cc">${[...txt].length}/280</span></div><textarea class="reply" rows="3" data-id="${r.id}" aria-label="Reply text">${esc(txt)}</textarea></div>
@@ -205,7 +206,7 @@ function openSheet(id){
   const r=rows.find(x=>x.id===id);if(!r)return;const S=$('#sheet');const txt=r.reply_text||'';
   S.innerHTML=`<div class="sheet-head">${avatar(r)}<div class="who"><div class="nm">${esc(r.author_name)}</div><div class="hd">@${esc(r.author_handle)} · ${esc(full(r.posted_at))}</div></div><button class="icon-btn" id="sheetClose" aria-label="Close">${ICON.close}</button></div>
   <div class="sheet-body">
-    <div class="chips" style="padding:0">${catChip(r)}${r.media_note?`<span class="chip">${ICON.media}${esc(r.media_note)}</span>`:''}${statusPill(r)}</div>
+    <div class="chips" style="padding:0">${catChip(r)}${mediaChip(r)}${statusPill(r)}</div>
     <div class="post-body">${esc(r.post_text)}</div>
     ${r.gist?`<div class="gist">${esc(r.gist)}</div>`:''}
     <div class="post-meta" style="padding:0;border:0"><div class="stats"><span>${ICON.eye}${fmtN(r.views)}</span><span>${ICON.heart}${fmtN(r.likes)}</span><span>${ICON.chat}${fmtN(r.replies)}</span></div><a class="open-x" href="${esc(r.post_url)}" target="_blank" rel="noopener">Open on X ${ICON.x}</a></div>
