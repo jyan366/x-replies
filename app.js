@@ -106,6 +106,7 @@ function mediaHTML(r,mode){
 function bindMedia(scope,r){
   scope.querySelectorAll('.mitem').forEach(b=>b.onclick=e=>{e.stopPropagation();openViewer(r,+b.dataset.mi)});
 }
+let viewer=[];
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 function openViewer(r,i){
   const m=mediaOf(r);viewer=m;const V=$('#viewer');
