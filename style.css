@@ -206,3 +206,7 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
   @keyframes up{from{transform:translateY(40px);opacity:.5}}
 }
 @media (max-height:640px) and (max-width:760px){.chips{display:none}.reply{min-height:56px}.round{width:52px;height:52px}}
+.table{table-layout:fixed}
+.w-reply{width:30%}.w-status{width:120px}.w-date{width:84px}
+.cell-post .t{flex:1;min-width:0}
+@media (max-width:760px){.w-status{width:104px}.table td,.table th{padding:10px 10px}.cell-post{gap:8px}}
