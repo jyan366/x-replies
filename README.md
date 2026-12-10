@@ -22,4 +22,19 @@ Top-level tabs: **Replies** and **Posts**. Posts are Jake's own post drafts ridi
   - If `media_note` is set and `media` is empty, the post still needs a screenshot from Jake; hold it back.
 - Image posts: `public.x_posts.media` is a jsonb array of `{url, local_path, alt}` (migration `004_x_posts_media.sql`). Files live in `media/posts/` (served by GitHub Pages at `https://jyan366.github.io/x-replies/media/posts/<file>`). The app renders them like X: 1 image full width, 2 side by side, 3 as one big plus two small, 4 as a 2x2 grid, rounded corners; tap opens full size. Clients cannot change `media`. Ingest with `python3 scripts/posts_ingest.py <json> <batch> [--front]`; `--front` puts the new rows before all existing ones in the Swipe deck. Generators for the 2026-12-10 batch are in `media-gen/` (templates are imgflip blanks, captions drawn with PIL; no AI-generated images).
 - Skip for now: `x_posts.skipped_at` (timestamptz, clients may update it). The Swipe deck orders pending posts by `skipped_at` nulls first, then `created_at`. Skip (button, `S` / `Arrow Down`, or swipe up on the post preview) sets `skipped_at=now()` and leaves status `pending`, so the card goes behind everything else, also after a reload; Undo restores the previous value. Reject is unchanged (swipe left / `Arrow Left`, optional reason).
-- Tests: `node tests/posts.js [baseUrl]` and `node tests/images_skip.js [baseUrl]` (throwaway rows, cleaned up; images and skip).
+- Tests: `node tests/posts.js [baseUrl]` `node tests/images_skip.js [baseUrl]` (throwaway rows, cleaned up; images and skip) and `node tests/analytics.js [baseUrl]` (analytics tab and metrics_refresh.py).
+
+## Analytics tab
+Third top-level tab (`#analytics`). Read-only cards: replies and posts pushed today (America/New_York) against fixed targets of 100 replies and 10 posts a day, a last-14-days bar chart with a dashed target line, results of pushed items (impressions, likes, replies, reposts, bookmarks: totals and average per item, only over items that have been measured), top 10 replies and top 10 posts by impressions linking to the posted URL, acceptance rates (accepted+pushed vs rejected) with the top reject reasons, and @jakeryanirl followers over time. No data means an empty state, never made-up numbers.
+
+Data: `x_replies.pushed_at` / `x_posts.pushed_at` for volume; metric columns `my_impressions, my_likes, my_replies, my_reposts, my_bookmarks, my_metrics_at` on both tables (prefixed `my_` because `x_replies.views/likes/replies` already hold the stats of the *original* post we replied to); table `x_account_snapshots(taken_at, followers, following, tweet_count)`. Clients can only read them (migration 005); only the service role writes.
+
+### Refreshing the numbers (`scripts/metrics_refresh.py`)
+There is no X API credential on the box, so the working route is the X MCP tools (route A). Run it in the 30 minute poster routine after pushing:
+
+1. `python3 scripts/metrics_refresh.py --list` prints `{"n":N,"chunks":[[id,...],...]}`: tweet ids (taken from `pushed_reply_url` / `posted_url`) of everything pushed in the last 7 days, at most 100 ids per chunk (`--days N` to change the window).
+2. For each chunk call the X MCP tool `get_posts_by_ids` with `ids` = the chunk and `post.fields` = `["public_metrics","non_public_metrics","created_at"]` (impression_count comes back inside public_metrics), and save each result to a file. Call `get_users_by_username` (`jakeryanirl`, `user.fields` `["public_metrics"]`) and save it too.
+3. `python3 scripts/metrics_refresh.py --from-json chunk1.json [chunk2.json ...] --account me.json`
+
+The script accepts raw MCP/API output (extra text before/after the JSON is ignored), writes only the metrics X actually returned, never zero-fills, and inserts one `x_account_snapshots` row when `--account` is given. `--dry-run` shows what it would write. Route B, `python3 scripts/metrics_refresh.py --fetch`, calls the X API v2 directly but needs `X_BEARER_TOKEN` (env) or `.secrets/x_bearer`; it is untested because the box has no token.
+

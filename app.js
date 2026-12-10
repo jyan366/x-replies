@@ -12,7 +12,8 @@ const ICON={
   media:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
-let section=(location.hash==='#posts'||((!location.hash||location.hash.includes('access_token'))&&localStorage.getItem('xr-section')==='posts'))?'posts':'replies';
+const SECS=['replies','posts','analytics'];
+let section=(()=>{const h=location.hash.slice(1);if(SECS.includes(h))return h;if(!h||h.includes('access_token')){const s=localStorage.getItem('xr-section');if(SECS.includes(s))return s}return'replies'})();
 let rows=[],me=null,tab='swipe',swipeF='all',statusF='all',query='',undoStack=[],front=[],drafts={},busy=false;
 
 /* ---------- helpers ---------- */
@@ -84,17 +85,17 @@ function counts(){
   $$('#statusFilter button').forEach(b=>{const s=b.dataset.s;b.querySelector('i').textContent=s==='all'?rows.length:c[s]});
   return c;
 }
-function render(){counts();if(section==='posts'){XP.render(tab);return}if(tab==='swipe')renderDeck();if(tab==='queue')renderQueue();if(tab==='all')renderAll()}
-function setTab(t){tab=t;hideReason();$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+(section==='posts'?'p':'')+t));render()}
+function render(){counts();if(section==='analytics'){XA.render();return}if(section==='posts'){XP.render(tab);return}if(tab==='swipe')renderDeck();if(tab==='queue')renderQueue();if(tab==='all')renderAll()}
+function setTab(t){tab=t;hideReason();$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('active',p.id===(section==='analytics'?'p-analytics':'p-'+(section==='posts'?'p':'')+t)));render()}
 function setSection(s){section=s;try{localStorage.setItem('xr-section',s)}catch(e){}
-  history.replaceState(null,'',location.pathname+(s==='posts'?'#posts':''));closeSheet();
-  $$('.sections button').forEach(b=>{const on=b.dataset.section===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});setTab(tab)}
+  history.replaceState(null,'',location.pathname+(s==='replies'?'':'#'+s));document.body.classList.toggle('is-analytics',s==='analytics');closeSheet();
+  $$('.sections button').forEach(b=>{const on=b.dataset.section===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});setTab(tab);if(s==='analytics')XA.load().then(()=>{if(section==='analytics')XA.render()})}
 $$('.sections button').forEach(b=>b.onclick=()=>setSection(b.dataset.section));
 $$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $$('[data-goto]').forEach(b=>b.onclick=()=>setTab(b.dataset.goto));
 $('#meBtn').onclick=e=>{e.stopPropagation();$('#meMenu').hidden=!$('#meMenu').hidden};
 document.addEventListener('click',e=>{if(!e.target.closest('.me'))$('#meMenu').hidden=true});
-$('#refreshBtn').onclick=async()=>{await Promise.all([load(),XP.load()]);render();toast('Up to date')};
+$('#refreshBtn').onclick=async()=>{await Promise.all([load(),XP.load(),section==='analytics'?XA.load():0]);render();toast('Up to date')};
 
 
 /* ---------- media ---------- */
@@ -198,6 +199,7 @@ document.addEventListener('keydown',e=>{
   if($('#app').hidden||!$('#sheet').hidden&&e.key!=='Escape')return;
   if(e.key==='Escape'){closeSheet();return}
   if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(section==='analytics')return;
   if(section==='posts'){if(window.XP&&XP.key(e,tab))return}
   else if(tab==='swipe'){if(e.key==='ArrowRight'){e.preventDefault();decide('accepted')}else if(e.key==='ArrowLeft'){e.preventDefault();decide('rejected')}else if(e.key==='u'||e.key==='U'){e.preventDefault();undo()}}
   if(e.key==='1')setTab('swipe');if(e.key==='2')setTab('queue');if(e.key==='3')setTab('all');
@@ -294,6 +296,7 @@ async function submitReason(){
 }
 $('#reasonSkip').onclick=hideReason;$('#reasonSubmit').onclick=submitReason;
 $('#reasonInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitReason()}else if(e.key==='Escape'){e.stopPropagation();hideReason()}});
+XA.init({sb,$,$$,esc,toast,fmtN,ago,full});
 XP.init({sb,$,$$,esc,toast,ICON,fmtN,ago,full,initials,askReason,hideReason,closeSheet,setTab,getTab:()=>tab,getSection:()=>section,render,C});
 // expose for tests
 window.__xr={get rows(){return rows},load,render,front:id=>{front.unshift(id);render()}};
