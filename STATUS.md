@@ -21,3 +21,10 @@ Tests (live GitHub Pages, Chromium, iPhone 14 + 1440x900): `node tests/e2e.js` -
 - Scripts checked on a real row then reset: queue.py, mark.py error, mark.py pushed, ingest.py (idempotent, kept a decided row).
 - Not tested: a real sign-in email to Jake's inbox (no email sent to him).
 - Screens: shots/phone-0-signin.png ... phone-5-no-access.png, shots/desktop-1-swipe.png ... desktop-4-detail.png
+
+MEDIA PREVIEWS 2026-12-10 ~10:20 EST
+- Added `media jsonb` (default []) : array of {type photo|video|animated_gif, url, preview_url, width, height, source?: quoted|link, link?}. Backfilled from X API (3 batched get_posts_by_ids calls with media expansions). Only the media column was written.
+- 41/70 rows have media: own photos/videos/GIF 53 items, 5 from quoted posts, 3 link-card images. 29 rows have no media on X.
+- App: media on Swipe card (capped height, text scrolls above), small thumbs in Queue, detail sheet (media above text). Tap opens full-screen viewer; videos/GIFs play inline from mp4; prev/next for multiple.
+- ingest.py stores `media` from input JSON (never wipes existing media when absent; never touches status/decisions).
+- Fixed a CSS clash: media mode class "sheet" collided with the detail panel's .sheet (position:fixed).
