@@ -202,7 +202,7 @@ function renderAll(){
   if(grid){const G=K.$('#pAllGrid');G.innerHTML='';list.forEach(r=>G.appendChild(postCard(r)));return}
   const tb=K.$('#pAllTable tbody');
   tb.innerHTML=list.map(r=>`<tr data-id="${r.id}"><td><div class="clamp2 pdraft">${hasImg(r)?`<img class="pthumb" src="${K.esc(imgs(r)[0].url)}" alt="">`:''}${K.esc(r.post_text||r.text)||'<span class="muted">(image only)</span>'}</div><div class="muted small-t show-sm">${K.esc(r.trend||'')}</div>${r.status==='pushed'&&r.posted_url?`<a href="${K.esc(r.posted_url)}" target="_blank" rel="noopener" class="open-x" onclick="event.stopPropagation()">View post ${K.ICON.x}</a>`:''}${r.status==='rejected'&&r.reject_reason?`<div class="muted small-t">Reason: ${K.esc(r.reject_reason)}</div>`:''}</td>
-  <td class="hide-sm"><div class="clamp2">${K.esc(r.trend||'')}</div></td><td>${pill(r)}</td></tr>`).join('');
+  <td class="hide-sm"><div class="clamp2">${audChip(r)} ${K.esc(r.trend||'')}</div></td><td>${pill(r)}</td></tr>`).join('');
   tb.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>openSheet(tr.dataset.id));
 }
 function bindAll(){
@@ -216,7 +216,7 @@ function bindAll(){
 /* ---------- detail sheet ---------- */
 function openSheet(id){
   const r=rows.find(x=>x.id===id);if(!r)return;const S=K.$('#sheet');const txt=r.post_text||r.text||'';
-  S.innerHTML=`<div class="sheet-head"><div class="who"><div class="nm">Post draft</div><div class="hd">${K.esc(r.trend||'')}</div></div><button class="icon-btn" id="sheetClose" aria-label="Close">${K.ICON.close}</button></div>
+  S.innerHTML=`<div class="sheet-head"><div class="who"><div class="nm">Post draft</div><div class="hd">${audChip(r)} ${K.esc(r.trend||'')}</div></div><button class="icon-btn" id="sheetClose" aria-label="Close">${K.ICON.close}</button></div>
   <div class="sheet-body">
     <div class="chips" style="padding:0">${pill(r)}${noMedia(r)?'':`<span class="chip warn">${K.ICON.media}Needs media</span>`}</div>
     ${xpost({...r,post_text:txt})}
