@@ -1,0 +1,552 @@
+[
+ {
+  "text": "inventory math before a promo, in 4 slides",
+  "trend": "Carousel: inventory math",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Concrete reorder-point steps for sellers; fits the Q4 stockout pain and the \"build the alert yourself\" angle.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-inventory-math-1.png",
+    "local_path": "media/posts/b2-car-inventory-math-1.png",
+    "alt": "Slide 1: count only what you can sell today. inbound is not stock, it is a promise. use available units and treat inbound as a bonus"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-inventory-math-2.png",
+    "local_path": "media/posts/b2-car-inventory-math-2.png",
+    "alt": "Slide 2: plan with your slowest lead time. look at your last few reorders, order date to on-the-shelf date. use the slowest one, not the average"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-inventory-math-3.png",
+    "local_path": "media/posts/b2-car-inventory-math-3.png",
+    "alt": "Slide 3: reorder point = daily sales x lead time + a cushion. for a promo, raise the daily sales number first. the cushion covers what you cannot forecast"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-inventory-math-4.png",
+    "local_path": "media/posts/b2-car-inventory-math-4.png",
+    "alt": "Slide 4: alert at the reorder point, not at zero. zero is a postmortem. an app that pings you at the reorder point is a weekend build"
+   }
+  ]
+ },
+ {
+  "text": "listing suppressed? the 3 usual suspects, then the habit that saves you next time",
+  "trend": "Carousel: suppressed listing checklist",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Seller pain (suppressed listings) as a practical checklist.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-suppressed-1.png",
+    "local_path": "media/posts/b2-car-suppressed-1.png",
+    "alt": "Slide 1: the main image. plain white background, product fills the frame, no text, badges or watermarks on it"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-suppressed-2.png",
+    "local_path": "media/posts/b2-car-suppressed-2.png",
+    "alt": "Slide 2: required fields. category attributes, brand, product id. one blank required field can pull the whole listing"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-suppressed-3.png",
+    "local_path": "media/posts/b2-car-suppressed-3.png",
+    "alt": "Slide 3: the barcode. the upc or gtin has to match the catalog record. one typo and the listing cannot match"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-suppressed-4.png",
+    "local_path": "media/posts/b2-car-suppressed-4.png",
+    "alt": "Slide 4: keep a log. write down what it was and what fixed it. next time it is a 2 minute fix, and it is the first table of your own app"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "UNO Draw 25 (classic)",
+  "trend_source_url": null,
+  "why": "Real imgflip template, captions added with PIL (no AI art). Classic template. Seller joke: the listing is the problem, not the budget.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-meme-uno-listing.jpg",
+    "local_path": "media/posts/b2-meme-uno-listing.jpg",
+    "alt": "UNO draw 25 meme: fix the listing first, or draw 25. Me raising the ad budget"
+   }
+  ]
+ },
+ {
+  "text": "how to start where someone else left off",
+  "trend": "Carousel: fork a working app, in 4 steps",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. The Jarvio pitch as a how-to: fork a working template, finish it. No product claims.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-fork-finish-1.png",
+    "local_path": "media/posts/b2-car-fork-finish-1.png",
+    "alt": "Slide 1: 1. find one that does most of it. you want something that already works on a real seller's data, even if it is not quite yours"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-fork-finish-2.png",
+    "local_path": "media/posts/b2-car-fork-finish-2.png",
+    "alt": "Slide 2: 2. run it before you touch it. put your own data in. see what is right and what is wrong before you change anything"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-fork-finish-3.png",
+    "local_path": "media/posts/b2-car-fork-finish-3.png",
+    "alt": "Slide 3: 3. change one thing at a time. change it, run it, check it still works. the opposite of one quick tweak"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-fork-finish-4.png",
+    "local_path": "media/posts/b2-car-fork-finish-4.png",
+    "alt": "Slide 4: 4. finish the last bit. your suppliers, your thresholds, your brand rules. that part was always going to be yours"
+   }
+  ]
+ },
+ {
+  "text": "one quick tweak",
+  "trend": "Carousel: Carousel: one quick tweak timeline",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Story arc, builder self-roast on the \"quick tweak\" joke that keeps running this week.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-quick-tweak-1.png",
+    "local_path": "media/posts/b2-car-quick-tweak-1.png",
+    "alt": "Slide 1: 9:02am: change the button color"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-quick-tweak-2.png",
+    "local_path": "media/posts/b2-car-quick-tweak-2.png",
+    "alt": "Slide 2: 9:40am: while i am in here, fix the table"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-quick-tweak-3.png",
+    "local_path": "media/posts/b2-car-quick-tweak-3.png",
+    "alt": "Slide 3: 11:15am: the table is now a new app"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-quick-tweak-4.png",
+    "local_path": "media/posts/b2-car-quick-tweak-4.png",
+    "alt": "Slide 4: 1:30am: git revert. the button is still the wrong color"
+   }
+  ]
+ },
+ {
+  "text": "which apps are worth building",
+  "trend": "Chart: 2x2 matrix",
+  "trend_source_url": null,
+  "why": "Own idea. A 2x2 is a reshare format; labelled vibes, not data. No numbers.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-chart-quadrant.png",
+    "local_path": "media/posts/b2-chart-quadrant.png",
+    "alt": "2x2 chart of fun to build against useful on a monday: boring and useful is build this, fun and useless is your 4th dashboard"
+   }
+  ]
+ },
+ {
+  "text": "what done means",
+  "trend": "Carousel: Carousel: what done means",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Builder vs seller, same word. Self-aware builder humor with a real point.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-done-means-1.png",
+    "local_path": "media/posts/b2-car-done-means-1.png",
+    "alt": "Slide 1: builder: it runs on my laptop"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-done-means-2.png",
+    "local_path": "media/posts/b2-car-done-means-2.png",
+    "alt": "Slide 2: seller: it runs on all my skus, on a monday morning, without me watching it"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-done-means-3.png",
+    "local_path": "media/posts/b2-car-done-means-3.png",
+    "alt": "Slide 3: both: someone else used it and did not text me"
+   }
+  ]
+ },
+ {
+  "text": "4 things i would tell a seller before they build their own app",
+  "trend": "Carousel: tips for building your own app",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Practical, template-friendly advice for non-dev sellers.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-own-app-tips-1.png",
+    "local_path": "media/posts/b2-car-own-app-tips-1.png",
+    "alt": "Slide 1: start with the csv you already download. that weekly report you paste into a sheet is the app. the data source is already picked"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-own-app-tips-2.png",
+    "local_path": "media/posts/b2-car-own-app-tips-2.png",
+    "alt": "Slide 2: one screen, one question. \"what do i reorder today?\" is a screen. \"everything about my business\" is a tab graveyard"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-own-app-tips-3.png",
+    "local_path": "media/posts/b2-car-own-app-tips-3.png",
+    "alt": "Slide 3: if it cannot tell you what to do, it is a report. put the next step beside every number. a list with an action beats a chart"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-own-app-tips-4.png",
+    "local_path": "media/posts/b2-car-own-app-tips-4.png",
+    "alt": "Slide 4: delete the tabs you will not open. you can tell which ones. it is all of them but two"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Left Exit 12 Off Ramp (classic)",
+  "trend_source_url": null,
+  "why": "Real imgflip template, captions added with PIL (no AI art). Classic template. Builder joke: the 1am new side project.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-meme-left-exit.jpg",
+    "local_path": "media/posts/b2-meme-left-exit.jpg",
+    "alt": "Left exit off ramp meme: finish the app I started or start a new app. Me, 1am, taking the exit"
+   }
+  ]
+ },
+ {
+  "text": "the 4 stages of a stockout",
+  "trend": "Carousel: Carousel: stages of a stockout",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Seller Q4 pain as a story arc, ends on the build-the-alert angle.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-stockout-stages-1.png",
+    "local_path": "media/posts/b2-car-stockout-stages-1.png",
+    "alt": "Slide 1: denial: it says inbound, so it is fine"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-stockout-stages-2.png",
+    "local_path": "media/posts/b2-car-stockout-stages-2.png",
+    "alt": "Slide 2: bargaining: rush shipping that costs more than the margin"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-stockout-stages-3.png",
+    "local_path": "media/posts/b2-car-stockout-stages-3.png",
+    "alt": "Slide 3: acceptance: raise the price so the last units earn something"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-stockout-stages-4.png",
+    "local_path": "media/posts/b2-car-stockout-stages-4.png",
+    "alt": "Slide 4: action: write the reorder alert you should have written in august"
+   }
+  ]
+ },
+ {
+  "text": "how to read your reviews without doom scrolling",
+  "trend": "Carousel: review triage",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Seller pain (reviews) with concrete steps.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-reviews-3-passes-1.png",
+    "local_path": "media/posts/b2-car-reviews-3-passes-1.png",
+    "alt": "Slide 1: pass 1: newest 1 to 3 stars. ignore the rant. look for the same word showing up again and again"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-reviews-3-passes-2.png",
+    "local_path": "media/posts/b2-car-reviews-3-passes-2.png",
+    "alt": "Slide 2: pass 2: tally the reasons. sizing, packaging, quality, \"not what the listing said\". one tally mark per review"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-reviews-3-passes-3.png",
+    "local_path": "media/posts/b2-car-reviews-3-passes-3.png",
+    "alt": "Slide 3: pass 3: fix the cheapest one first. it is usually the listing, not the product. fix photos and bullets before you redesign anything"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-reviews-3-passes-4.png",
+    "local_path": "media/posts/b2-car-reviews-3-passes-4.png",
+    "alt": "Slide 4: then make it an app. a list of new low reviews, tagged by reason, is a weekend build you will open every morning"
+   }
+  ]
+ },
+ {
+  "text": "seller bingo. full card",
+  "trend": "Graphic: seller bingo",
+  "trend_source_url": null,
+  "why": "Own idea. Bingo is a reshare format; every square is a seller pain, no claims.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-other-seller-bingo.png",
+    "local_path": "media/posts/b2-other-seller-bingo.png",
+    "alt": "Amazon seller bingo card: currently unavailable, inbound since october, suppressed again, 1 star no comment, buy box gone, case open no reply, price war at 2am, refreshed the sales page, plan earlier next year"
+   }
+  ]
+ },
+ {
+  "text": "a listing audit is just 4 checks. an app can run them every morning",
+  "trend": "Carousel: listing audit checks",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Concrete checks that map to a buildable app.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-listing-audit-1.png",
+    "local_path": "media/posts/b2-car-listing-audit-1.png",
+    "alt": "Slide 1: main image. product only, white background. flag any listing where it is not"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-listing-audit-2.png",
+    "local_path": "media/posts/b2-car-listing-audit-2.png",
+    "alt": "Slide 2: title. says what the product is in the first few words. flag titles that start with a slogan"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-listing-audit-3.png",
+    "local_path": "media/posts/b2-car-listing-audit-3.png",
+    "alt": "Slide 3: bullets. answer the questions in your reviews. if three people ask about size, bullet one is about size"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-listing-audit-4.png",
+    "local_path": "media/posts/b2-car-listing-audit-4.png",
+    "alt": "Slide 4: price. compare today with your price the last time it sold well, not with a competitor you do not understand"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Change My Mind (classic)",
+  "trend_source_url": null,
+  "why": "Real imgflip template, captions added with PIL (no AI art). Classic template. Opinion bait for sellers, light and arguable.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-meme-change-my-mind.jpg",
+    "local_path": "media/posts/b2-meme-change-my-mind.jpg",
+    "alt": "Change my mind meme: most seller dashboards should have been an email"
+   }
+  ]
+ },
+ {
+  "text": "write these 3 sentences before you build anything",
+  "trend": "Carousel: spec in 3 sentences",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. A tiny spec template for builders.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-three-sentences-1.png",
+    "local_path": "media/posts/b2-car-three-sentences-1.png",
+    "alt": "Slide 1: who uses it. \"me, on monday morning, before coffee\""
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-three-sentences-2.png",
+    "local_path": "media/posts/b2-car-three-sentences-2.png",
+    "alt": "Slide 2: what it decides. \"which skus to reorder this week\""
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-three-sentences-3.png",
+    "local_path": "media/posts/b2-car-three-sentences-3.png",
+    "alt": "Slide 3: what it reads from. \"one csv i already download\". if you cannot write all three, do not open the editor yet"
+   }
+  ]
+ },
+ {
+  "text": "4 questions to ask before you raise your ad budget",
+  "trend": "Carousel: ppc questions",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Seller advice, ties to the Anakin PPC joke without repeating it.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-ppc-questions-1.png",
+    "local_path": "media/posts/b2-car-ppc-questions-1.png",
+    "alt": "Slide 1: is the listing converting?. more clicks on a page that does not sell is just more expensive clicks"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-ppc-questions-2.png",
+    "local_path": "media/posts/b2-car-ppc-questions-2.png",
+    "alt": "Slide 2: do you own the buy box?. if someone else does, your ads may be sending traffic to their sale"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-ppc-questions-3.png",
+    "local_path": "media/posts/b2-car-ppc-questions-3.png",
+    "alt": "Slide 3: is there stock for the extra orders?. running out mid-campaign is the most expensive way to find out"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-ppc-questions-4.png",
+    "local_path": "media/posts/b2-car-ppc-questions-4.png",
+    "alt": "Slide 4: which search terms spent and sold nothing?. cut those first. it is free budget"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Chart: estimate vs actual",
+  "trend_source_url": null,
+  "why": "Own idea. Joke bar chart, the image says \"not to scale\". No real data.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-chart-estimate.png",
+    "local_path": "media/posts/b2-chart-estimate.png",
+    "alt": "Bar chart not to scale: what I said, a weekend, versus what it took, almost done"
+   }
+  ]
+ },
+ {
+  "text": "my side project graveyard",
+  "trend": "Carousel: Carousel: side project graveyard",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Self-aware builder humor with a real moral: the boring one survives.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-graveyard-1.png",
+    "local_path": "media/posts/b2-car-graveyard-1.png",
+    "alt": "Slide 1: project 1: a todo app. i still use the notes app"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-graveyard-2.png",
+    "local_path": "media/posts/b2-car-graveyard-2.png",
+    "alt": "Slide 2: project 2: a dashboard for my other dashboard"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-graveyard-3.png",
+    "local_path": "media/posts/b2-car-graveyard-3.png",
+    "alt": "Slide 3: project 3: a tool that auto replies to reviews. it said \"great question!\" to a 1 star"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-graveyard-4.png",
+    "local_path": "media/posts/b2-car-graveyard-4.png",
+    "alt": "Slide 4: the survivor: ugly, one page, does one boring thing. i open it every monday"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Is This a Pigeon (classic)",
+  "trend_source_url": null,
+  "why": "Real imgflip template, captions added with PIL (no AI art). Classic template. The fork-a-template idea as a joke. Answer: no.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-meme-pigeon-template.jpg",
+    "local_path": "media/posts/b2-meme-pigeon-template.jpg",
+    "alt": "Is this a pigeon meme: me looking at a working template someone already made, is this cheating?"
+   }
+  ]
+ },
+ {
+  "text": "i just need today's sales",
+  "trend": "Carousel: Carousel: tab count",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Relatable seller humor, ends on the build-your-own-app angle.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-tabs-1.png",
+    "local_path": "media/posts/b2-car-tabs-1.png",
+    "alt": "Slide 1: tab 1: seller central"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-tabs-2.png",
+    "local_path": "media/posts/b2-car-tabs-2.png",
+    "alt": "Slide 2: tab 2: the other reports page"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-tabs-3.png",
+    "local_path": "media/posts/b2-car-tabs-3.png",
+    "alt": "Slide 3: tab 3: the spreadsheet from august"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-tabs-4.png",
+    "local_path": "media/posts/b2-car-tabs-4.png",
+    "alt": "Slide 4: tab 4: a new app i am building so i do not need tabs"
+   }
+  ]
+ },
+ {
+  "text": "seller dictionary",
+  "trend": "Carousel: Carousel: seller dictionary",
+  "trend_source_url": null,
+  "why": "Own idea, no stats or customer names. Seller version of the builder dictionary format. Pure pain-humor, no claims.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-seller-dictionary-1.png",
+    "local_path": "media/posts/b2-car-seller-dictionary-1.png",
+    "alt": "Slide 1: \"inbound\": = somewhere between here and never"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-seller-dictionary-2.png",
+    "local_path": "media/posts/b2-car-seller-dictionary-2.png",
+    "alt": "Slide 2: \"under review\": = nobody knows"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-seller-dictionary-3.png",
+    "local_path": "media/posts/b2-car-seller-dictionary-3.png",
+    "alt": "Slide 3: \"we will look into it\": = see you next month"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-car-seller-dictionary-4.png",
+    "local_path": "media/posts/b2-car-seller-dictionary-4.png",
+    "alt": "Slide 4: \"buy box\": = you, until you are not"
+   }
+  ]
+ },
+ {
+  "text": "honest changelog",
+  "trend": "Graphic: honest changelog",
+  "trend_source_url": null,
+  "why": "Own idea, builder self-roast in the style of the vibe-coding jokes. No product claims.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-other-changelog.png",
+    "local_path": "media/posts/b2-other-changelog.png",
+    "alt": "Changelog: v1.0 it works, v1.1 small fix, v1.2 fix for the small fix, v1.3 revert v1.1, v1.4 it works, do not touch it"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Tuxedo Winnie the Pooh (classic)",
+  "trend_source_url": null,
+  "why": "Real imgflip template, captions added with PIL (no AI art). Classic template. Same idea as the Drake post but a different format, so it reads fresh.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-meme-tuxedo-fork.jpg",
+    "local_path": "media/posts/b2-meme-tuxedo-fork.jpg",
+    "alt": "Tuxedo Pooh meme: building from scratch versus forking a template and finishing it"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Woman Yelling at Cat (classic)",
+  "trend_source_url": null,
+  "why": "Real imgflip template, captions added with PIL (no AI art). Classic template. Seller pain: suppressed listing, usual suspect.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-meme-cat-watermark.jpg",
+    "local_path": "media/posts/b2-meme-cat-watermark.jpg",
+    "alt": "Woman yelling at cat meme: why is my listing suppressed again, the main image has a watermark"
+   }
+  ]
+ },
+ {
+  "text": "",
+  "trend": "Chart: things refreshed",
+  "trend_source_url": null,
+  "why": "Own idea. Joke bar chart for sellers, labelled not to scale.",
+  "media_note": null,
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/b2-chart-refreshed.png",
+    "local_path": "media/posts/b2-chart-refreshed.png",
+    "alt": "Horizontal bar chart not to scale: things I have refreshed today, the sales page twice, the app I am building least"
+   }
+  ]
+ }
+]
