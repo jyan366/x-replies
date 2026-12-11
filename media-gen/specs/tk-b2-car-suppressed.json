@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-suppressed",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "listing suppressed? check these first",
+   "blocks": [
+    {
+     "t": "the main image",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "plain white background, product fills the frame, no text, badges or watermarks on it",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "listing suppressed? check these first",
+   "blocks": [
+    {
+     "t": "required fields",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "category attributes, brand, product id. one blank required field can pull the whole listing",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "listing suppressed? check these first",
+   "blocks": [
+    {
+     "t": "the barcode",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "the upc or gtin has to match the catalog record. one typo and the listing cannot match",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "listing suppressed? check these first",
+   "blocks": [
+    {
+     "t": "keep a log",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "write down what it was and what fixed it. next time it is a 2 minute fix, and it is the first table of your own app",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

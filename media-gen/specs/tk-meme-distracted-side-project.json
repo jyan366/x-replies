@@ -1,0 +1,47 @@
+{
+ "type": "meme",
+ "template": "distracted",
+ "boxes": [
+  {
+   "t": "a new side project at 1am",
+   "box": [
+    0.025,
+    0.025,
+    0.36666666666666664,
+    0.2125
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "me",
+   "box": [
+    0.45,
+    0.5,
+    0.18333333333333332,
+    0.15
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "the app i said i would finish",
+   "box": [
+    0.6583333333333333,
+    0.025,
+    0.3333333333333333,
+    0.2125
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  }
+ ],
+ "id": "tk-meme-distracted-side-project",
+ "handle": "@jakeryanirl"
+}

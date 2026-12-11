@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-reviews-3-passes",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "read your reviews in 3 passes",
+   "blocks": [
+    {
+     "t": "pass 1: newest 1 to 3 stars",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "ignore the rant. look for the same word showing up again and again",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "read your reviews in 3 passes",
+   "blocks": [
+    {
+     "t": "pass 2: tally the reasons",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "sizing, packaging, quality, \"not what the listing said\". one tally mark per review",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "read your reviews in 3 passes",
+   "blocks": [
+    {
+     "t": "pass 3: fix the cheapest one first",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "it is usually the listing, not the product. fix photos and bullets before you redesign anything",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "read your reviews in 3 passes",
+   "blocks": [
+    {
+     "t": "then make it an app",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "a list of new low reviews, tagged by reason, is a weekend build you will open every morning",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

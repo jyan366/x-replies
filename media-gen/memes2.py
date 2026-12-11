@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 from memes import *
 def uno(card,guy):
     f=1.8;im=tpl('uno',f)

@@ -1,0 +1,47 @@
+{
+ "type": "meme",
+ "template": "anakin",
+ "boxes": [
+  {
+   "t": "my ads aren't converting. i'll raise the budget",
+   "box": [
+    0.010232558139534883,
+    0.010232558139534883,
+    0.4790697674418605,
+    0.1330232558139535
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "you're fixing the listing first, right?",
+   "box": [
+    0.5106976744186047,
+    0.010232558139534883,
+    0.4790697674418605,
+    0.1330232558139535
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "...right?",
+   "box": [
+    0.5106976744186047,
+    0.5106976744186047,
+    0.4790697674418605,
+    0.1013953488372093
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  }
+ ],
+ "id": "tk-meme-anakin-ppc",
+ "handle": "@jakeryanirl"
+}

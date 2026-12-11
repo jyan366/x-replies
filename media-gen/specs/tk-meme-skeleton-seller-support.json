@@ -1,0 +1,13 @@
+{
+ "type": "meme",
+ "template": "skeleton",
+ "boxes": [],
+ "panel": {
+  "side": "left",
+  "frac": 1.15,
+  "t": "me waiting for seller support to answer my case",
+  "align": "left"
+ },
+ "id": "tk-meme-skeleton-seller-support",
+ "handle": "@jakeryanirl"
+}

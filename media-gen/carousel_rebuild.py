@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 """Rebuild the 6 thin carousels of batch 2026-12-10-images with real content. Same card style (slides.py). New filenames car-<slug>-v2-N.png."""
 import sys,json
 sys.path.insert(0,'/workspace/x-replies/media-gen')

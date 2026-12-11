@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-seller-dictionary",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "seller dictionary",
+   "blocks": [
+    {
+     "t": "\"inbound\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "= somewhere between here and never",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "seller dictionary",
+   "blocks": [
+    {
+     "t": "\"under review\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "= nobody knows",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "seller dictionary",
+   "blocks": [
+    {
+     "t": "\"we will look into it\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "= see you next month",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "seller dictionary",
+   "blocks": [
+    {
+     "t": "\"buy box\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "= you, until you are not",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

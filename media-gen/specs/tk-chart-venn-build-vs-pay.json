@@ -1,0 +1,9 @@
+{
+ "type": "venn",
+ "title": "what i should build",
+ "left": "what i\nwant to\nbuild",
+ "right": "what people\nwill pay\nfor",
+ "mid": "tiny\narea",
+ "id": "tk-chart-venn-build-vs-pay",
+ "handle": "@jakeryanirl"
+}

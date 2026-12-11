@@ -1,0 +1,87 @@
+{
+ "id": "tk-car-start-where-v2",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "start where someone else left off",
+   "blocks": [
+    {
+     "t": "a blank page",
+     "w": "xb",
+     "s": 126,
+     "c": "ink",
+     "gap": 20
+    },
+    {
+     "t": "\"what am i even building\"",
+     "w": "md",
+     "s": 65,
+     "c": "mute",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "you have to decide what it does",
+    "what data it reads",
+    "what the screen looks like",
+    "before you have built anything"
+   ]
+  },
+  {
+   "kicker": "start where someone else left off",
+   "blocks": [
+    {
+     "t": "someone else's working app",
+     "w": "xb",
+     "s": 108,
+     "c": "ink",
+     "gap": 20
+    },
+    {
+     "t": "\"oh, i just change this\"",
+     "w": "md",
+     "s": 65,
+     "c": "mute",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "it already runs on real seller data",
+    "you can see what is right and what is wrong",
+    "the hard decisions were made by someone who had the same problem"
+   ]
+  },
+  {
+   "kicker": "start where someone else left off",
+   "blocks": [
+    {
+     "t": "fork it.",
+     "w": "xb",
+     "s": 135,
+     "c": "blue",
+     "gap": 0
+    },
+    {
+     "t": "finish it.",
+     "w": "xb",
+     "s": 135,
+     "c": "ink",
+     "gap": 0
+    },
+    {
+     "t": "it's yours.",
+     "w": "xb",
+     "s": 135,
+     "c": "ink",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "swap in your suppliers, thresholds and brand rules",
+    "change one thing at a time and check it still works",
+    "that last part was always going to be yours"
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

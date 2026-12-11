@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-stockout-stages",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "the 4 stages of a stockout",
+   "blocks": [
+    {
+     "t": "denial",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "it says inbound, so it is fine",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "the 4 stages of a stockout",
+   "blocks": [
+    {
+     "t": "bargaining",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "rush shipping that costs more than the margin",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "the 4 stages of a stockout",
+   "blocks": [
+    {
+     "t": "acceptance",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "raise the price so the last units earn something",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "the 4 stages of a stockout",
+   "blocks": [
+    {
+     "t": "action",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "write the reorder alert you should have written in august",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

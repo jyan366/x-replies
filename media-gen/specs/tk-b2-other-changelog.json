@@ -1,0 +1,29 @@
+{
+ "type": "terminal",
+ "kind": "changelog",
+ "title": "CHANGELOG",
+ "rows": [
+  [
+   "v1.0",
+   "it works"
+  ],
+  [
+   "v1.1",
+   "small fix"
+  ],
+  [
+   "v1.2",
+   "fix for the small fix"
+  ],
+  [
+   "v1.3",
+   "revert v1.1"
+  ],
+  [
+   "v1.4",
+   "it works. do not touch it"
+  ]
+ ],
+ "id": "tk-b2-other-changelog",
+ "handle": "@jakeryanirl"
+}

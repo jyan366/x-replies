@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-own-app-tips",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "building your own seller app",
+   "blocks": [
+    {
+     "t": "start with the csv you already download",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "that weekly report you paste into a sheet is the app. the data source is already picked",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "building your own seller app",
+   "blocks": [
+    {
+     "t": "one screen, one question",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "\"what do i reorder today?\" is a screen. \"everything about my business\" is a tab graveyard",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "building your own seller app",
+   "blocks": [
+    {
+     "t": "if it cannot tell you what to do, it is a report",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "put the next step beside every number. a list with an action beats a chart",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "building your own seller app",
+   "blocks": [
+    {
+     "t": "delete the tabs you will not open",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "you can tell which ones. it is all of them but two",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

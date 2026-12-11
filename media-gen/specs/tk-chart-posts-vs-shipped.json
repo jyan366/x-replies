@@ -1,0 +1,20 @@
+{
+ "type": "bars",
+ "title": "my build in public stats",
+ "subtitle": "not to scale",
+ "footer": "fixing the ratio",
+ "bars": [
+  {
+   "label": "posts",
+   "value": 100,
+   "color": "blue"
+  },
+  {
+   "label": "things\nshipped",
+   "value": 12,
+   "color": "orange"
+  }
+ ],
+ "id": "tk-chart-posts-vs-shipped",
+ "handle": "@jakeryanirl"
+}

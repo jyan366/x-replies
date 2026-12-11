@@ -1,0 +1,75 @@
+{
+ "id": "tk-car-4-apps-v2",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "4 apps an amazon seller can build in a weekend",
+   "blocks": [
+    {
+     "t": "1. reorder alert",
+     "w": "xb",
+     "s": 94,
+     "c": "ink",
+     "gap": 25
+    }
+   ],
+   "bullets": [
+    "reads your daily sales and available stock",
+    "pings you when a sku hits its reorder point, not when it hits zero",
+    "lead time comes from your slowest recent reorder, not the average"
+   ]
+  },
+  {
+   "kicker": "4 apps an amazon seller can build in a weekend",
+   "blocks": [
+    {
+     "t": "2. review inbox",
+     "w": "xb",
+     "s": 94,
+     "c": "ink",
+     "gap": 25
+    }
+   ],
+   "bullets": [
+    "every new review in one list, 1 star on top",
+    "tag each one: sizing, packaging, quality, \"not as listed\"",
+    "the tag that keeps repeating is your next listing fix"
+   ]
+  },
+  {
+   "kicker": "4 apps an amazon seller can build in a weekend",
+   "blocks": [
+    {
+     "t": "3. ppc waste finder",
+     "w": "xb",
+     "s": 94,
+     "c": "ink",
+     "gap": 25
+    }
+   ],
+   "bullets": [
+    "pull the search term report",
+    "keep terms that spent money and made no sale",
+    "sort by spend. that is your cut list"
+   ]
+  },
+  {
+   "kicker": "4 apps an amazon seller can build in a weekend",
+   "blocks": [
+    {
+     "t": "4. listing change log",
+     "w": "xb",
+     "s": 94,
+     "c": "ink",
+     "gap": 25
+    }
+   ],
+   "bullets": [
+    "log every edit: title, images, bullets, price, the date",
+    "put sales beside it",
+    "so \"what did we change?\" has an answer"
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

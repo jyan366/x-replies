@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 from lib import *
 from PIL import Image,ImageDraw,ImageFont
 BG=(247,245,240);INK=(17,17,17);MUTE=(110,110,105);BLUE=(31,98,209);ORG=(255,90,31);GREEN=(22,140,80);W=1200

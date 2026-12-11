@@ -1,0 +1,16 @@
+{
+ "type": "quadrant",
+ "title": "which apps are worth building",
+ "subtitle": "vibes, not data",
+ "footer": "vibes, not data",
+ "xlabel": "fun to build  >",
+ "ylabel": "useful on a monday  >",
+ "cells": [
+  "boring + useful\nbuild this",
+  "fun + useful\nrare. enjoy it",
+  "boring + useless\nnobody does this",
+  "fun + useless\nyour 4th dashboard"
+ ],
+ "id": "tk-b2-chart-quadrant",
+ "handle": "@jakeryanirl"
+}

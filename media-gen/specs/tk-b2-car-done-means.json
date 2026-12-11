@@ -1,0 +1,64 @@
+{
+ "id": "tk-b2-car-done-means",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "what \"done\" means",
+   "blocks": [
+    {
+     "t": "builder",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "it runs on my laptop",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "what \"done\" means",
+   "blocks": [
+    {
+     "t": "seller",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "it runs on all my skus, on a monday morning, without me watching it",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "what \"done\" means",
+   "blocks": [
+    {
+     "t": "both",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "someone else used it and did not text me",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

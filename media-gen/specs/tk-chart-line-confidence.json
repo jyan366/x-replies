@@ -1,0 +1,10 @@
+{
+ "type": "line",
+ "title": "my confidence in the app",
+ "subtitle": "over one build session",
+ "footer": "not real data",
+ "xlabel": "time",
+ "ylabel": "confidence",
+ "id": "tk-chart-line-confidence",
+ "handle": "@jakeryanirl"
+}

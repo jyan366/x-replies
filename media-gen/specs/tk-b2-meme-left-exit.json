@@ -1,0 +1,47 @@
+{
+ "type": "meme",
+ "template": "leftexit",
+ "boxes": [
+  {
+   "t": "finish the app i started",
+   "box": [
+    0.236318407960199,
+    0.12782608695652173,
+    0.16169154228855723,
+    0.21391304347826087
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "start a new app",
+   "box": [
+    0.5348258706467661,
+    0.12782608695652173,
+    0.19402985074626866,
+    0.21391304347826087
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "me, 1am",
+   "box": [
+    0.373134328358209,
+    0.8347826086956521,
+    0.32338308457711445,
+    0.10434782608695652
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  }
+ ],
+ "id": "tk-b2-meme-left-exit",
+ "handle": "@jakeryanirl"
+}

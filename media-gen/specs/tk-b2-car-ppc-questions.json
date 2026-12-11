@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-ppc-questions",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "before you raise your ad budget",
+   "blocks": [
+    {
+     "t": "is the listing converting?",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "more clicks on a page that does not sell is just more expensive clicks",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "before you raise your ad budget",
+   "blocks": [
+    {
+     "t": "do you own the buy box?",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "if someone else does, your ads may be sending traffic to their sale",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "before you raise your ad budget",
+   "blocks": [
+    {
+     "t": "is there stock for the extra orders?",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "running out mid-campaign is the most expensive way to find out",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "before you raise your ad budget",
+   "blocks": [
+    {
+     "t": "which search terms spent and sold nothing?",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "cut those first. it is free budget",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

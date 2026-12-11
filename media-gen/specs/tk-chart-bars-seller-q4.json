@@ -1,0 +1,31 @@
+{
+ "type": "bars",
+ "title": "how i spend q4 as a seller",
+ "subtitle": "time spent, by vibes",
+ "ylabel": "time",
+ "footer": "source: vibes, not data",
+ "bars": [
+  {
+   "label": "answering\ncustomers",
+   "value": 22,
+   "color": "blue"
+  },
+  {
+   "label": "staring at\nthe sales graph",
+   "value": 38,
+   "color": "orange"
+  },
+  {
+   "label": "refreshing the\nsales graph",
+   "value": 45,
+   "color": "orange"
+  },
+  {
+   "label": "actual\nwork",
+   "value": 6,
+   "color": "green"
+  }
+ ],
+ "id": "tk-chart-bars-seller-q4",
+ "handle": "@jakeryanirl"
+}

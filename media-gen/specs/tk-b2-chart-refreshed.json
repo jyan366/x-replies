@@ -1,0 +1,35 @@
+{
+ "type": "hbars",
+ "title": "things i have refreshed today",
+ "subtitle": "not to scale",
+ "footer": "not to scale",
+ "bars": [
+  {
+   "label": "the sales page",
+   "value": 10,
+   "color": "orange"
+  },
+  {
+   "label": "seller central",
+   "value": 7,
+   "color": "blue"
+  },
+  {
+   "label": "my inbox",
+   "value": 6,
+   "color": "blue"
+  },
+  {
+   "label": "the sales page\n(again)",
+   "value": 9,
+   "color": "orange"
+  },
+  {
+   "label": "the app i\nam building",
+   "value": 3,
+   "color": "green"
+  }
+ ],
+ "id": "tk-b2-chart-refreshed",
+ "handle": "@jakeryanirl"
+}

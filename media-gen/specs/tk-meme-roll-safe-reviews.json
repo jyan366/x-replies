@@ -1,0 +1,34 @@
+{
+ "type": "meme",
+ "template": "rollsafe",
+ "boxes": [
+  {
+   "t": "can't get a 1 star review",
+   "box": [
+    0.2849002849002849,
+    0.013513513513513514,
+    0.7122507122507122,
+    0.22635135135135134
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "if nobody buys",
+   "box": [
+    0.14245014245014245,
+    0.7601351351351351,
+    0.8547008547008547,
+    0.23310810810810811
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  }
+ ],
+ "id": "tk-meme-roll-safe-reviews",
+ "handle": "@jakeryanirl"
+}

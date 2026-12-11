@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-fork-finish",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "how to fork a working app and finish it",
+   "blocks": [
+    {
+     "t": "1. find one that does most of it",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "you want something that already works on a real seller's data, even if it is not quite yours",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "how to fork a working app and finish it",
+   "blocks": [
+    {
+     "t": "2. run it before you touch it",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "put your own data in. see what is right and what is wrong before you change anything",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "how to fork a working app and finish it",
+   "blocks": [
+    {
+     "t": "3. change one thing at a time",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "change it, run it, check it still works. the opposite of one quick tweak",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "how to fork a working app and finish it",
+   "blocks": [
+    {
+     "t": "4. finish the last bit",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "your suppliers, your thresholds, your brand rules. that part was always going to be yours",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

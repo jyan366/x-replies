@@ -1,0 +1,6 @@
+{
+  "name": "x-replies-takumi",
+  "private": true,
+  "description": "Takumi (HTML/CSS to PNG, no browser) renderer for @jakeryanirl media posts",
+  "dependencies": { "takumi-js": "^2.22.1" }
+}

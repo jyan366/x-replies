@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-graveyard",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "my side project graveyard",
+   "blocks": [
+    {
+     "t": "project 1",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "a todo app. i still use the notes app",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my side project graveyard",
+   "blocks": [
+    {
+     "t": "project 2",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "a dashboard for my other dashboard",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my side project graveyard",
+   "blocks": [
+    {
+     "t": "project 3",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "a tool that auto replies to reviews. it said \"great question!\" to a 1 star",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my side project graveyard",
+   "blocks": [
+    {
+     "t": "the survivor",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "ugly, one page, does one boring thing. i open it every monday",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

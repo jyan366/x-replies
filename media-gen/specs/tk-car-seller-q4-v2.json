@@ -1,0 +1,103 @@
+{
+ "id": "tk-car-seller-q4-v2",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "an amazon seller's q4",
+   "blocks": [
+    {
+     "t": "october",
+     "w": "xb",
+     "s": 126,
+     "c": "ink",
+     "gap": 20
+    },
+    {
+     "t": "\"we are so ready\"",
+     "w": "md",
+     "s": 67,
+     "c": "mute",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "inventory ordered, promos planned",
+    "the inbound date is \"estimated\"",
+    "it stays estimated"
+   ]
+  },
+  {
+   "kicker": "an amazon seller's q4",
+   "blocks": [
+    {
+     "t": "november",
+     "w": "xb",
+     "s": 126,
+     "c": "ink",
+     "gap": 20
+    },
+    {
+     "t": "\"currently unavailable\"",
+     "w": "md",
+     "s": 67,
+     "c": "mute",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "the best seller ran out mid promo",
+    "rush shipping costs more than the margin",
+    "ads keep running to a page with nothing to buy"
+   ]
+  },
+  {
+   "kicker": "an amazon seller's q4",
+   "blocks": [
+    {
+     "t": "december",
+     "w": "xb",
+     "s": 126,
+     "c": "ink",
+     "gap": 20
+    },
+    {
+     "t": "refreshing the sales page",
+     "w": "md",
+     "s": 67,
+     "c": "mute",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "stock is back. the listing is suppressed",
+    "seller support says it is \"under review\"",
+    "someone changed the main image. nobody knows who"
+   ]
+  },
+  {
+   "kicker": "an amazon seller's q4",
+   "blocks": [
+    {
+     "t": "january",
+     "w": "xb",
+     "s": 126,
+     "c": "ink",
+     "gap": 20
+    },
+    {
+     "t": "\"next year we plan earlier\"",
+     "w": "md",
+     "s": 67,
+     "c": "mute",
+     "gap": 22
+    }
+   ],
+   "bullets": [
+    "make the reorder alert in a slow week",
+    "list what broke and which app would have caught it",
+    "that list is next q4's build list"
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-listing-audit",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "the listing audit an app can do for you",
+   "blocks": [
+    {
+     "t": "main image",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "product only, white background. flag any listing where it is not",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "the listing audit an app can do for you",
+   "blocks": [
+    {
+     "t": "title",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "says what the product is in the first few words. flag titles that start with a slogan",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "the listing audit an app can do for you",
+   "blocks": [
+    {
+     "t": "bullets",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "answer the questions in your reviews. if three people ask about size, bullet one is about size",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "the listing audit an app can do for you",
+   "blocks": [
+    {
+     "t": "price",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "compare today with your price the last time it sold well, not with a competitor you do not understand",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

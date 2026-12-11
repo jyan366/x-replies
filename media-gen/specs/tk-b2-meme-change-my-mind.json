@@ -1,0 +1,21 @@
+{
+ "type": "meme",
+ "template": "changemymind",
+ "boxes": [
+  {
+   "t": "most seller dashboards should have been an email",
+   "box": [
+    0.44622641509433963,
+    0.6146095717884131,
+    0.4358490566037736,
+    0.21662468513853905
+   ],
+   "font": "anton",
+   "color": "black",
+   "upper": true,
+   "stroke": false
+  }
+ ],
+ "id": "tk-b2-meme-change-my-mind",
+ "handle": "@jakeryanirl"
+}

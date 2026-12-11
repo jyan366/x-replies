@@ -1,0 +1,22 @@
+{
+ "type": "bars",
+ "title": "how long it will take",
+ "subtitle": "not to scale",
+ "footer": "not to scale",
+ "bars": [
+  {
+   "label": "what i said",
+   "value": 1,
+   "color": "blue",
+   "note": "\"a weekend\""
+  },
+  {
+   "label": "what it took",
+   "value": 9,
+   "color": "orange",
+   "note": "\"almost done\""
+  }
+ ],
+ "id": "tk-b2-chart-estimate",
+ "handle": "@jakeryanirl"
+}

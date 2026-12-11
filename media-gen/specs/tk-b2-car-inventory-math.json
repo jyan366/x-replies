@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-inventory-math",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "inventory math before a promo",
+   "blocks": [
+    {
+     "t": "count only what you can sell today",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "inbound is not stock, it is a promise. use available units and treat inbound as a bonus",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "inventory math before a promo",
+   "blocks": [
+    {
+     "t": "plan with your slowest lead time",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "look at your last few reorders, order date to on-the-shelf date. use the slowest one, not the average",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "inventory math before a promo",
+   "blocks": [
+    {
+     "t": "reorder point = daily sales x lead time + a cushion",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "for a promo, raise the daily sales number first. the cushion covers what you cannot forecast",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "inventory math before a promo",
+   "blocks": [
+    {
+     "t": "alert at the reorder point, not at zero",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "zero is a postmortem. an app that pings you at the reorder point is a weekend build",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

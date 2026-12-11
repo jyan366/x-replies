@@ -1,0 +1,64 @@
+{
+ "id": "tk-b2-car-three-sentences",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "before you build anything",
+   "blocks": [
+    {
+     "t": "who uses it",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "\"me, on monday morning, before coffee\"",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "before you build anything",
+   "blocks": [
+    {
+     "t": "what it decides",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "\"which skus to reorder this week\"",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "before you build anything",
+   "blocks": [
+    {
+     "t": "what it reads from",
+     "w": "xb",
+     "s": 83,
+     "c": "ink",
+     "gap": 27
+    },
+    {
+     "t": "\"one csv i already download\". if you cannot write all three, do not open the editor yet",
+     "w": "md",
+     "s": 49,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

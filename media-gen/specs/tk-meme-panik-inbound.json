@@ -1,0 +1,47 @@
+{
+ "type": "meme",
+ "template": "panik",
+ "boxes": [
+  {
+   "t": "best seller says 'currently unavailable'",
+   "box": [
+    0.021484375,
+    0.03404255319148936,
+    0.431640625,
+    0.2723404255319149
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "oh, the stock is 'inbound'",
+   "box": [
+    0.021484375,
+    0.36879432624113473,
+    0.431640625,
+    0.2723404255319149
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "'inbound' since october",
+   "box": [
+    0.021484375,
+    0.7035460992907802,
+    0.431640625,
+    0.2723404255319149
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-meme-panik-inbound",
+ "handle": "@jakeryanirl"
+}

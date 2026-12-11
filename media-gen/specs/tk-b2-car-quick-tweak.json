@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-quick-tweak",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "one quick tweak, a timeline",
+   "blocks": [
+    {
+     "t": "9:02am",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "change the button color",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "one quick tweak, a timeline",
+   "blocks": [
+    {
+     "t": "9:40am",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "while i am in here, fix the table",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "one quick tweak, a timeline",
+   "blocks": [
+    {
+     "t": "11:15am",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "the table is now a new app",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "one quick tweak, a timeline",
+   "blocks": [
+    {
+     "t": "1:30am",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "git revert. the button is still the wrong color",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

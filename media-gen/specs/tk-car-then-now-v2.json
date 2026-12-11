@@ -1,0 +1,87 @@
+{
+ "id": "tk-car-then-now-v2",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "building an app, 2022",
+   "blocks": [
+    {
+     "t": "write a spec",
+     "w": "md",
+     "s": 68,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "hire a developer",
+     "w": "md",
+     "s": 68,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "wait for a quote",
+     "w": "md",
+     "s": 68,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "wait for the first version",
+     "w": "md",
+     "s": 68,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "wait for the changes",
+     "w": "md",
+     "s": 68,
+     "c": "mute",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "building an app, now",
+   "blocks": [
+    {
+     "t": "describe it",
+     "w": "xb",
+     "s": 81,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "argue with it until it works",
+     "w": "xb",
+     "s": 81,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "show it to one seller",
+     "w": "xb",
+     "s": 81,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "fix the bit they tripped on",
+     "w": "xb",
+     "s": 81,
+     "c": "ink",
+     "gap": 13
+    },
+    {
+     "t": "ship it",
+     "w": "xb",
+     "s": 81,
+     "c": "blue",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

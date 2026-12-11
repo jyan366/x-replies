@@ -1,0 +1,60 @@
+{
+ "type": "meme",
+ "template": "gru",
+ "boxes": [
+  {
+   "t": "run a prime day deal",
+   "box": [
+    0.2819047619047619,
+    0.08902077151335312,
+    0.1961904761904762,
+    0.3887240356083086
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "get all the orders",
+   "box": [
+    0.780952380952381,
+    0.08902077151335312,
+    0.1980952380952381,
+    0.3887240356083086
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "sell out of inventory on day one",
+   "box": [
+    0.29333333333333333,
+    0.5786350148367952,
+    0.19238095238095237,
+    0.40059347181008903
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "sell out of inventory on day one",
+   "box": [
+    0.7904761904761904,
+    0.5786350148367952,
+    0.19238095238095237,
+    0.40059347181008903
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-meme-gru-prime-day",
+ "handle": "@jakeryanirl"
+}

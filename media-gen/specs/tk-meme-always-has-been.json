@@ -1,0 +1,34 @@
+{
+ "type": "meme",
+ "template": "alwayshasbeen",
+ "boxes": [
+  {
+   "t": "wait, every seller tool is just a spreadsheet with a login?",
+   "box": [
+    0.010416666666666666,
+    0.015151515151515152,
+    0.5729166666666666,
+    0.18013468013468015
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "always has been",
+   "box": [
+    0.6458333333333334,
+    0.011784511784511785,
+    0.34375,
+    0.1026936026936027
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  }
+ ],
+ "id": "tk-meme-always-has-been",
+ "handle": "@jakeryanirl"
+}

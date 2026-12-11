@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 from PIL import Image,ImageDraw,ImageFont
 import glob,os
 G='/usr/share/fonts/truetype/sand-box/google/'

@@ -1,0 +1,34 @@
+{
+ "type": "meme",
+ "template": "tuxedo",
+ "boxes": [
+  {
+   "t": "building from scratch",
+   "box": [
+    0.4441176470588235,
+    0.017189079878665317,
+    0.5455882352941176,
+    0.47219413549039435
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "forking a template and finishing it",
+   "box": [
+    0.4441176470588235,
+    0.5237613751263903,
+    0.5455882352941176,
+    0.46511627906976744
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-b2-meme-tuxedo-fork",
+ "handle": "@jakeryanirl"
+}

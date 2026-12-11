@@ -1,0 +1,103 @@
+{
+ "id": "tk-car-builder-dictionary-v2",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "builder dictionary",
+   "blocks": [
+    {
+     "t": "\"quick tweak\"",
+     "w": "xb",
+     "s": 117,
+     "c": "ink",
+     "gap": 16
+    },
+    {
+     "t": "= 4 hours",
+     "w": "xb",
+     "s": 81,
+     "c": "mute",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "it started as a button color",
+    "it ended with a new database",
+    "the button is still the wrong color"
+   ]
+  },
+  {
+   "kicker": "builder dictionary",
+   "blocks": [
+    {
+     "t": "\"almost done\"",
+     "w": "xb",
+     "s": 117,
+     "c": "ink",
+     "gap": 16
+    },
+    {
+     "t": "= haven't started the hard part",
+     "w": "xb",
+     "s": 76,
+     "c": "mute",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "the demo works",
+    "the real data has not been near it",
+    "logins, errors and mobile are \"later\""
+   ]
+  },
+  {
+   "kicker": "builder dictionary",
+   "blocks": [
+    {
+     "t": "\"v1\"",
+     "w": "xb",
+     "s": 117,
+     "c": "ink",
+     "gap": 16
+    },
+    {
+     "t": "= also v9",
+     "w": "xb",
+     "s": 81,
+     "c": "mute",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "renamed it twice",
+    "rebuilt it once",
+    "still called v1 in the readme"
+   ]
+  },
+  {
+   "kicker": "builder dictionary",
+   "blocks": [
+    {
+     "t": "\"small refactor\"",
+     "w": "xb",
+     "s": 108,
+     "c": "ink",
+     "gap": 16
+    },
+    {
+     "t": "= see you tomorrow",
+     "w": "xb",
+     "s": 81,
+     "c": "mute",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "\"just tidying the code\"",
+    "touches every file",
+    "nothing new ships, everything breaks"
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

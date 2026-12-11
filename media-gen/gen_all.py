@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 import sys,json,os,math
 sys.path.insert(0,'/workspace/x-replies/media-gen')
 from memes import *

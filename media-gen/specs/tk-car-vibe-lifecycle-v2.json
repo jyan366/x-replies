@@ -1,0 +1,102 @@
+{
+ "id": "tk-car-vibe-lifecycle-v2",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "the vibe coding lifecycle",
+   "blocks": [
+    {
+     "t": "hour 1",
+     "w": "md",
+     "s": 50,
+     "c": "orange",
+     "gap": 27
+    },
+    {
+     "t": "\"this will take an hour\"",
+     "w": "xb",
+     "s": 108,
+     "c": "ink",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "prompt: \"build me an inventory dashboard\"",
+    "it works on the sample data"
+   ]
+  },
+  {
+   "kicker": "the vibe coding lifecycle",
+   "blocks": [
+    {
+     "t": "hour 2",
+     "w": "md",
+     "s": 50,
+     "c": "orange",
+     "gap": 27
+    },
+    {
+     "t": "\"wow, it works\"",
+     "w": "xb",
+     "s": 108,
+     "c": "ink",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "put your real data in",
+    "one column is called \"qty_2\"",
+    "it turns out to be the brand name"
+   ]
+  },
+  {
+   "kicker": "the vibe coding lifecycle",
+   "blocks": [
+    {
+     "t": "hour 3",
+     "w": "md",
+     "s": 50,
+     "c": "orange",
+     "gap": 27
+    },
+    {
+     "t": "\"just one quick tweak\"",
+     "w": "xb",
+     "s": 108,
+     "c": "ink",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "change the chart to a table",
+    "while you are in there, add logins",
+    "it now needs a database"
+   ]
+  },
+  {
+   "kicker": "the vibe coding lifecycle",
+   "blocks": [
+    {
+     "t": "hour 9",
+     "w": "md",
+     "s": 50,
+     "c": "orange",
+     "gap": 27
+    },
+    {
+     "t": "it is 2am and the first version was better",
+     "w": "xb",
+     "s": 99,
+     "c": "white",
+     "gap": 23
+    }
+   ],
+   "bullets": [
+    "git revert",
+    "the dashboard is back. so is qty_2"
+   ],
+   "dark": true
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

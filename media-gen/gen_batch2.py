@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 """Batch 2 of media posts (2026-12-10, media2). Run: python3 media-gen/gen_batch2.py  -> media/posts/b2-*, batch_posts_2026-12-10_media2.json
 No AI images: slides are PIL text cards, charts are matplotlib, memes are imgflip blanks with PIL captions."""
 import sys,json,os

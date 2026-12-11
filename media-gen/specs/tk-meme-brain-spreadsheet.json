@@ -1,0 +1,60 @@
+{
+ "type": "meme",
+ "template": "brain",
+ "boxes": [
+  {
+   "t": "build the app from scratch",
+   "box": [
+    0.011673151750972763,
+    0.008321775312066574,
+    0.3968871595330739,
+    0.23300970873786409
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "vibe code the app from scratch",
+   "box": [
+    0.011673151750972763,
+    0.2621359223300971,
+    0.3968871595330739,
+    0.2288488210818308
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "fork a working app and finish it",
+   "box": [
+    0.011673151750972763,
+    0.5159500693481276,
+    0.3968871595330739,
+    0.20388349514563106
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "realize the spreadsheet was fine",
+   "box": [
+    0.011673151750972763,
+    0.7447988904299584,
+    0.3968871595330739,
+    0.24549237170596394
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-meme-brain-spreadsheet",
+ "handle": "@jakeryanirl"
+}

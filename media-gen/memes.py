@@ -1,3 +1,4 @@
+# DEPRECATED (Dec 10 2026): Takumi is the default media generator. Use media-gen/make.py (see media-gen/README.md).
 from lib import *
 from PIL import Image,ImageDraw
 def label(im,text,box,path=ANTON,maxs=80,pad=10,bg=(0,0,0,170),fg=(255,255,255),upper=True):

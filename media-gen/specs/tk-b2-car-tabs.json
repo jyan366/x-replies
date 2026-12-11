@@ -1,0 +1,83 @@
+{
+ "id": "tk-b2-car-tabs",
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "i just need today's sales",
+   "blocks": [
+    {
+     "t": "tab 1",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "seller central",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "i just need today's sales",
+   "blocks": [
+    {
+     "t": "tab 2",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "the other reports page",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "i just need today's sales",
+   "blocks": [
+    {
+     "t": "tab 3",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "the spreadsheet from august",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "i just need today's sales",
+   "blocks": [
+    {
+     "t": "tab 4",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "a new app i am building so i do not need tabs",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "handle": "@jakeryanirl"
+}

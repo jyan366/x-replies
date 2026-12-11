@@ -1,0 +1,34 @@
+{
+ "type": "meme",
+ "template": "cat",
+ "boxes": [
+  {
+   "t": "why is my listing suppressed again?!",
+   "box": [
+    0.008823529411764706,
+    0.0136986301369863,
+    0.4764705882352941,
+    0.2146118721461187
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  },
+  {
+   "t": "the main image has a watermark",
+   "box": [
+    0.5882352941176471,
+    0.7534246575342466,
+    0.40588235294117647,
+    0.2328767123287671
+   ],
+   "font": "anton",
+   "color": "white",
+   "upper": true,
+   "stroke": true
+  }
+ ],
+ "id": "tk-b2-meme-cat-watermark",
+ "handle": "@jakeryanirl"
+}
