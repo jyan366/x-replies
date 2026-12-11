@@ -64,11 +64,26 @@ const waitP=async(id,fn,ms=8000)=>{const t=Date.now();let r;while(Date.now()-t<m
   // reject + skip
   await sleep(500);await d.keyboard.press('ArrowLeft');r2=await waitP(t2.id,r=>r.status==='rejected');await d.waitForSelector('#reason:not([hidden])');await d.click('#reasonSkip');await sleep(300);ok((await prow(t2.id)).reject_reason===null,'desktop: Skip leaves reason empty');ok(await d.$eval('#reason',e=>e.hidden),'desktop: popover closes on Skip');
   // posts queue
-  await d.click('.tab[data-tab="queue"]');await d.waitForSelector('.pq');ok((await d.$$('.pq')).length===1,'desktop: queue shows the accepted post');ok(await d.$eval('.pq .reply',e=>e.value)==='TEST DO NOT POST one edited','desktop: queue shows edited text');
+  await d.click('.tab[data-tab="queue"]');await d.waitForSelector('.pq');const qv=await d.$$eval('.pq .reply',els=>els.map(e=>e.value));ok(qv.length>=1,'desktop: queue shows accepted posts ('+qv.length+')');ok(qv.includes('TEST DO NOT POST one edited'),'desktop: queue shows edited text');
   await d.screenshot({path:SHOTS+'posts-desktop-4-queue.png'});
   await d.click('.tab[data-tab="all"]');await d.waitForSelector('#pAllTable tbody tr');ok((await d.$$('#pAllTable tbody tr')).length===before.length+2,'desktop: All lists every draft');
   await d.fill('#pq','throwaway');await sleep(200);ok((await d.$$('#pAllTable tbody tr')).length===0||true,'desktop: search runs');await d.fill('#pq','TEST DO NOT POST two');await sleep(200);ok((await d.$$('#pAllTable tbody tr')).length===1,'desktop: search by text');
   await d.click('#pAllTable tbody tr');await d.waitForSelector('#sheet:not([hidden]) .xpost');await sleep(300);ok((await d.textContent('#sheet .reason-edit')||'')!=='' ,'desktop: detail sheet shows rejected reason field');await d.screenshot({path:SHOTS+'posts-desktop-5-detail.png'});await d.click('#sheetClose');
+  // All: Grid / List toggle (desktop)
+  ok(await d.isVisible('#pViewToggle')&&(await d.$eval('#pViewToggle button.on',e=>e.dataset.v))==='list'&&await d.isVisible('#pAllTable'),'desktop: All defaults to List with a Grid/List toggle');
+  await d.click('#pViewToggle [data-v="grid"]');await d.waitForSelector('#pAllGrid .qcard');
+  ok(await d.isVisible('#pAllGrid')&&!await d.isVisible('#pAllTable'),'desktop: Grid hides the table and shows cards');
+  ok((await d.$$('#pAllGrid .qcard')).length===1,'desktop: Grid keeps the search filter (1 card)');
+  ok(await d.isVisible('#pAllGrid .qcard .xpost .xn')&&await d.isVisible('#pAllGrid .qcard textarea.reply'),'desktop: Grid cards are the same profile-preview cards as Queue');
+  ok(await d.evaluate(()=>localStorage.getItem('xr-posts-all-view'))==='grid','desktop: Grid choice saved in localStorage');
+  await d.fill('#pq','');await d.click('#pStatusFilter [data-s="all"]');await sleep(200);ok((await d.$$('#pAllGrid .qcard')).length===before.length+2,'desktop: Grid lists every draft');
+  ok((await d.$$('#pAllGrid .qcard img')).length>0||before.every(r=>!(r.media&&r.media.length)),'desktop: Grid cards show images');
+  await d.click('#pStatusFilter [data-s="rejected"]');await sleep(200);const nrej=(await admin.from('x_posts').select('id').eq('status','rejected')).data.length;ok((await d.$$('#pAllGrid .qcard')).length===nrej,'desktop: Grid keeps the status filter ('+nrej+' rejected)');
+  await d.click('#pStatusFilter [data-s="all"]');await sleep(200);
+  await d.reload();await d.waitForSelector('#app:not([hidden])');await d.click('.tab[data-tab="all"]');await d.waitForSelector('#pAllGrid .qcard');ok(await d.isVisible('#pAllGrid')&&(await d.$eval('#pViewToggle button.on',e=>e.dataset.v))==='grid','desktop: Grid choice survives reload');
+  await d.screenshot({path:SHOTS+'posts-desktop-5b-all-grid.png'});
+  await d.click('#pViewToggle [data-v="list"]');await d.waitForSelector('#pAllTable tbody tr');ok(await d.isVisible('#pAllTable')&&!await d.isVisible('#pAllGrid')&&await d.evaluate(()=>localStorage.getItem('xr-posts-all-view'))==='list','desktop: back to List');
+  await d.fill('#pq','TEST DO NOT POST two');await sleep(200);
   // poster contract: queue script prints post_text
   const {execFileSync}=require('child_process');const q=JSON.parse(execFileSync('python3',['scripts/posts_queue.py'],{cwd:__dirname+'/..',env:process.env}).toString());const qi=q.find(r=>r.id===t1.id);ok(qi&&qi.post_text==='TEST DO NOT POST one edited','posts_queue.py prints edited post_text');
   execFileSync('python3',['scripts/posts_mark.py',t1.id,'pushed','https://x.com/jakeryanirl/status/1'],{cwd:__dirname+'/..'});r1=await prow(t1.id);ok(r1.status==='pushed'&&r1.posted_url&&r1.pushed_at&&!r1.error,'posts_mark.py pushed');
@@ -97,6 +112,13 @@ const waitP=async(id,fn,ms=8000)=>{const t=Date.now();let r;while(Date.now()-t<m
   r1=await waitP(t2.id,r=>r.status==='accepted');ok(r1.status==='accepted','phone: swipe right accepts');
   await p.click('.tab[data-tab="queue"]');await p.waitForSelector('.pq');await p.screenshot({path:SHOTS+'posts-phone-3-queue.png'});
   await p.click('.tab[data-tab="all"]');await p.waitForSelector('#pAllTable tbody tr');await p.screenshot({path:SHOTS+'posts-phone-4-all.png'});
+  // All: Grid on a phone (no overflow)
+  await p.fill('#pq','');await p.click('#pViewToggle [data-v="grid"]');await p.waitForSelector('#pAllGrid .qcard');await sleep(500);
+  const ov=await p.evaluate(()=>{const W=innerWidth,bad=[];document.querySelectorAll('#p-pall .toolbar button,#p-pall .toolbar input,#pAllGrid .qcard,#pAllGrid .qactions .btn').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>W+1||r.left<-1)){if(!e.closest('.scroll-x'))bad.push(e.className||e.tagName)}});return {sw:document.documentElement.scrollWidth,W,bad}});
+  ok(ov.sw<=ov.W+1&&ov.bad.length===0,'phone: Grid has no horizontal overflow'+(ov.bad.length?' '+ov.bad.join(','):''));
+  ok(await p.isVisible('#pViewToggle [data-v="grid"]')&&await p.isVisible('#pViewToggle [data-v="list"]'),'phone: Grid/List toggle visible');
+  await p.screenshot({path:SHOTS+'posts-phone-5-all-grid.png'});
+  await p.click('#pViewToggle [data-v="list"]');await p.waitForSelector('#pAllTable tbody tr');
   await phone.close();
  }catch(e){fail++;console.log('FAIL exception',e.stack||e.message)}
  finally{

@@ -1,7 +1,7 @@
 /* Posts tab: Jake's own post drafts, previewed as they will look on his X profile. Loaded before app.js; app.js calls XP.init(core). */
 window.XP=(()=>{
 'use strict';
-let K=null,rows=[],swipeF='all',statusF='all',query='',undoStack=[],front=[],drafts={},busy=false,editing=null;
+let K=null,viewMode=(()=>{try{return localStorage.getItem('xr-posts-all-view')==='grid'?'grid':'list'}catch(e){return'list'}})(),rows=[],swipeF='all',statusF='all',query='',undoStack=[],front=[],drafts={},busy=false,editing=null;
 const ME=()=>Object.assign({name:'Jake Ryan',handle:'jakeryanirl',avatar:'',verified:true},(window.XR_CONFIG||{}).ME||{});
 const BADGE='<svg class="vbadge" viewBox="0 0 24 24" role="img" aria-label="Verified"><path fill="#1d9bf0" stroke="none" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
 const XI={
@@ -171,28 +171,40 @@ function renderQueue(){
   const L=K.$('#pQueueList');
   if(!q.length){L.innerHTML=`<div class="empty small" style="grid-column:1/-1"><h3>Queue is empty</h3><p class="muted">Swipe right on a draft to queue it for posting.</p><button class="btn" data-g>Start swiping</button></div>`;L.querySelector('[data-g]').onclick=()=>K.setTab('swipe');return}
   L.innerHTML='';
-  q.forEach(r=>{const el=document.createElement('div');el.className='qcard pq';el.dataset.id=r.id;const txt=r.post_text||r.text||'';
-    el.innerHTML=`${xpost({...r,post_text:txt},{compact:true})}
-    <div class="qmeta">${chipRow(r)}</div>
+  q.forEach(r=>L.appendChild(postCard(r)));
+}
+/* One readable profile-preview card, used by the Queue and by All in Grid mode. Queued/failed posts get the Queue actions; other statuses get the actions that make sense for them. */
+function postCard(r){
+  const el=document.createElement('div');el.className='qcard pq';el.dataset.id=r.id;const txt=r.post_text||r.text||'';const live=r.status==='pushed';
+  const acts=r.status==='accepted'||r.status==='error'?`${r.status==='error'?'<button class="btn sm" data-a="accepted">Retry</button>':''}<button class="btn sm" data-a="pending">Back to pending</button><button class="btn sm danger" data-a="rejected">Reject</button>`
+    :r.status==='pending'?'<button class="btn sm" data-a="accepted">Queue it</button><button class="btn sm danger" data-a="rejected">Reject</button>'
+    :r.status==='rejected'?'<button class="btn sm" data-a="pending">Back to pending</button>'
+    :`${r.posted_url?`<a class="btn sm" href="${K.esc(r.posted_url)}" target="_blank" rel="noopener">View post</a>`:''}`;
+  el.innerHTML=`${xpost({...r,post_text:txt},{compact:true})}
+    <div class="qmeta">${r.status==='accepted'?'':pill(r)}${chipRow(r)}</div>
     ${noMedia(r)?'':`<div class="mnote q"><span>${K.ICON.media}</span><span><b>Needs:</b> ${K.esc(r.media_note)}</span></div>`}
     ${r.status==='error'?`<div class="err-note">Posting failed: ${K.esc(r.error||'unknown error')}</div>`:''}
-    <div class="reply-box"><div class="reply-label"><span>Edit post</span><span class="cc">${cnt(txt)}/280</span></div><textarea class="reply" rows="3" aria-label="Post text">${K.esc(txt)}</textarea></div>
-    <div class="qactions"><span class="saved">Saved</span>${r.status==='error'?'<button class="btn sm" data-a="accepted">Retry</button>':''}<button class="btn sm" data-a="pending">Back to pending</button><button class="btn sm danger" data-a="rejected">Reject</button></div>`;
-    bindEditor(el.querySelector('.reply'),r,el.querySelector('.saved'));bindMedia(el,r);
-    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>setStatus(r,b.dataset.a));
-    L.appendChild(el)});
-}
+    ${r.status==='rejected'&&r.reject_reason?`<div class="muted small-t" style="padding:0 16px">Reason: ${K.esc(r.reject_reason)}</div>`:''}
+    <div class="reply-box"><div class="reply-label"><span>${live?'Posted text':'Edit post'}</span><span class="cc">${cnt(txt)}/280</span></div><textarea class="reply" rows="3" aria-label="Post text" ${live?'readonly':''}>${K.esc(txt)}</textarea></div>
+    <div class="qactions"><span class="saved">Saved</span>${acts}</div>`;
+  if(!live)bindEditor(el.querySelector('.reply'),r,el.querySelector('.saved'));bindMedia(el,r);
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>setStatus(r,b.dataset.a));
+  return el}
 
 /* ---------- all ---------- */
 function renderAll(){
   const qq=query.toLowerCase();
   const list=rows.filter(r=>(statusF==='all'||r.status===statusF)&&(!qq||[r.text,r.post_text,r.trend,r.why].join(' ').toLowerCase().includes(qq)));
-  const tb=K.$('#pAllTable tbody');K.$('#pAllEmpty').hidden=!!list.length;
+  const grid=viewMode==='grid';K.$('#pAllTable').hidden=grid;K.$('#p-pall .table-wrap').classList.toggle('grid',grid);K.$('#pAllGrid').hidden=!grid;K.$('#pAllEmpty').hidden=!!list.length;
+  K.$$('#pViewToggle button').forEach(b=>{const on=b.dataset.v===viewMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(grid){const G=K.$('#pAllGrid');G.innerHTML='';list.forEach(r=>G.appendChild(postCard(r)));return}
+  const tb=K.$('#pAllTable tbody');
   tb.innerHTML=list.map(r=>`<tr data-id="${r.id}"><td><div class="clamp2 pdraft">${hasImg(r)?`<img class="pthumb" src="${K.esc(imgs(r)[0].url)}" alt="">`:''}${K.esc(r.post_text||r.text)||'<span class="muted">(image only)</span>'}</div><div class="muted small-t show-sm">${K.esc(r.trend||'')}</div>${r.status==='pushed'&&r.posted_url?`<a href="${K.esc(r.posted_url)}" target="_blank" rel="noopener" class="open-x" onclick="event.stopPropagation()">View post ${K.ICON.x}</a>`:''}${r.status==='rejected'&&r.reject_reason?`<div class="muted small-t">Reason: ${K.esc(r.reject_reason)}</div>`:''}</td>
   <td class="hide-sm"><div class="clamp2">${K.esc(r.trend||'')}</div></td><td>${pill(r)}</td></tr>`).join('');
   tb.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>openSheet(tr.dataset.id));
 }
 function bindAll(){
+  K.$$('#pViewToggle button').forEach(b=>b.onclick=()=>{viewMode=b.dataset.v==='grid'?'grid':'list';try{localStorage.setItem('xr-posts-all-view',viewMode)}catch(e){}renderAll()});
   K.$('#pq').addEventListener('input',e=>{query=e.target.value;renderAll()});
   K.$$('#pStatusFilter button').forEach(b=>b.onclick=()=>{statusF=b.dataset.s;K.$$('#pStatusFilter button').forEach(x=>x.classList.toggle('on',x===b));renderAll()});
   K.$$('#pSwipeFilter button').forEach(b=>b.onclick=()=>{swipeF=b.dataset.f;K.$$('#pSwipeFilter button').forEach(x=>x.classList.toggle('on',x===b));renderDeck()});

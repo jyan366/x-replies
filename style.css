@@ -459,3 +459,15 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
 @media (max-width:980px){.an-top[data-kind=posts]{grid-column:span 2}}
 @media (max-width:760px){.an-top[data-kind=replies],.an-top[data-kind=posts]{grid-column:auto}}
 .an-svg rect,.an-svg text{stroke:none}
+
+/* Posts > All: Grid / List toggle */
+.view-toggle{flex:none}
+.view-toggle button{min-width:56px}
+.table-wrap.grid{background:none;border:0;border-radius:0}
+#p-pall .toolbar.wrap{align-items:center}
+@media (max-width:760px){.view-toggle{margin-left:auto}.view-toggle button{height:32px;padding:0 14px}}
+/* cards must never be wider than the screen (long trend chips used to stretch the column on phones) */
+.qcard{min-width:0}
+.pq .qmeta .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:24px}
+.pq .qmeta .chip svg{display:inline-block;vertical-align:-2px;margin-right:4px}
+@media (max-width:760px){.list-grid{grid-template-columns:minmax(0,1fr)}}

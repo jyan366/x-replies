@@ -151,12 +151,14 @@
         <div class="seg scroll-x" id="pStatusFilter">
           <button data-s="all" class="on">All <i></i></button><button data-s="pending">Pending <i></i></button><button data-s="accepted">Accepted <i></i></button><button data-s="pushed">Posted <i></i></button><button data-s="rejected">Rejected <i></i></button><button data-s="error">Failed <i></i></button>
         </div>
+        <div class="seg view-toggle" id="pViewToggle" role="group" aria-label="View"><button data-v="grid" aria-pressed="false">Grid</button><button data-v="list" class="on" aria-pressed="true">List</button></div>
       </div>
       <div class="table-wrap scroll">
         <table class="table" id="pAllTable">
           <thead><tr><th>Draft</th><th class="hide-sm w-trend">Trend</th><th class="w-status">Status</th></tr></thead>
           <tbody></tbody>
         </table>
+        <div class="list-grid" id="pAllGrid" hidden></div>
         <div class="empty small" id="pAllEmpty" hidden><p class="muted">Nothing matches.</p></div>
       </div>
     </section>
