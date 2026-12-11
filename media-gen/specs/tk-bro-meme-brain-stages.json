@@ -1,0 +1,60 @@
+{
+ "type": "meme",
+ "template": "brain",
+ "boxes": [
+  {
+   "t": "ask claude to fix it",
+   "box": [
+    0.01,
+    0.01,
+    0.4,
+    0.23
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "ask claude to fix it again, but angrier",
+   "box": [
+    0.01,
+    0.26,
+    0.4,
+    0.23
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "type \"revert everything\"",
+   "box": [
+    0.01,
+    0.52,
+    0.4,
+    0.2
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "read the error message",
+   "box": [
+    0.01,
+    0.74,
+    0.4,
+    0.25
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-bro-meme-brain-stages",
+ "handle": "@jakeryanirl"
+}

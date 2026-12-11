@@ -47,9 +47,11 @@ function trendBox(r){
    <div class="tb-row"><span class="tb-k">Trend</span><span class="tb-v"><b>${K.esc(r.trend||'')}</b></span></div>
    ${si.ok?`<div class="tb-row"><span class="tb-k">Source</span><span class="tb-v"><a href="${K.esc(r.trend_source_url)}" target="_blank" rel="noopener">${K.esc(si.label)} ${K.ICON.x}</a></span></div>`:''}
    ${r.why?`<div class="tb-row"><span class="tb-k">Why</span><span class="tb-v">${K.esc(r.why)}</span></div>`:''}
+   ${r.broad_alt?`<div class="tb-row altrow"><span class="tb-k">Broad</span><span class="tb-v">${K.esc(r.broad_alt.replace(/^Broad version:\s*/i,''))}</span></div>`:''}
    ${noMedia(r)?'':`<div class="mnote">${K.ICON.media}<span><b>Needs:</b> ${K.esc(r.media_note)}</span></div>`}
   </div>`}
-const chipRow=r=>`<span class="chip build">${K.esc(r.trend||'Trend')}</span>${hasImg(r)?`<span class="chip img">${K.ICON.media}${imgs(r).length>1?imgs(r).length+' images':'Image'}</span>`:''}${noMedia(r)?'':`<span class="chip warn">${K.ICON.media}Needs media</span>`}`;
+const audChip=r=>r.audience==='amazon'?'<span class="chip aud amazon" title="Amazon / eCom niche">Amazon</span>':r.audience==='broad'?'<span class="chip aud broad" title="Broad viral">Broad</span>':'';
+const chipRow=r=>`${audChip(r)}<span class="chip build">${K.esc(r.trend||'Trend')}</span>${hasImg(r)?`<span class="chip img">${K.ICON.media}${imgs(r).length>1?imgs(r).length+' images':'Image'}</span>`:''}${noMedia(r)?'':`<span class="chip warn">${K.ICON.media}Needs media</span>`}`;
 
 /* ---------- data ---------- */
 async function load(){

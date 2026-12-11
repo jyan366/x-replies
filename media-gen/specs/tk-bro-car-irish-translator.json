@@ -1,0 +1,137 @@
+{
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "irish to american translator",
+   "blocks": [
+    {
+     "t": "\"grand\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "irish: it is fine",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 14
+    },
+    {
+     "t": "american hears: great!!",
+     "w": "xb",
+     "s": 76,
+     "c": "orange",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "irish to american translator",
+   "blocks": [
+    {
+     "t": "\"giving out\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "irish: complaining",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 14
+    },
+    {
+     "t": "american hears: handing out free stuff",
+     "w": "xb",
+     "s": 76,
+     "c": "orange",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "irish to american translator",
+   "blocks": [
+    {
+     "t": "\"story?\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "irish: hi",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 14
+    },
+    {
+     "t": "american waits for an actual story",
+     "w": "xb",
+     "s": 76,
+     "c": "orange",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "irish to american translator",
+   "blocks": [
+    {
+     "t": "\"sound\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "irish: ok, good",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 14
+    },
+    {
+     "t": "american: sound of what?",
+     "w": "xb",
+     "s": 76,
+     "c": "orange",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "irish to american translator",
+   "blocks": [
+    {
+     "t": "\"sorry\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "irish: hi, excuse me, move, and also bye",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 14
+    },
+    {
+     "t": "american: why are you apologising",
+     "w": "xb",
+     "s": 76,
+     "c": "orange",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "id": "tk-bro-car-irish-translator",
+ "handle": "@jakeryanirl"
+}

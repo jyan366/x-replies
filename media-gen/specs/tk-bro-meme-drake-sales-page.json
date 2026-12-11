@@ -1,0 +1,34 @@
+{
+ "type": "meme",
+ "template": "drake",
+ "boxes": [
+  {
+   "t": "check the sales page once a day",
+   "box": [
+    0.53,
+    0.05,
+    0.44,
+    0.4
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "check the sales page every 4 minutes",
+   "box": [
+    0.53,
+    0.55,
+    0.44,
+    0.4
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-bro-meme-drake-sales-page",
+ "handle": "@jakeryanirl"
+}

@@ -1,0 +1,102 @@
+{
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "my week with a usage limit",
+   "blocks": [
+    {
+     "t": "monday",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "100% left. i will be careful this week",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my week with a usage limit",
+   "blocks": [
+    {
+     "t": "tuesday",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "just one small refactor",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my week with a usage limit",
+   "blocks": [
+    {
+     "t": "wednesday",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "why does it say 4% left",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my week with a usage limit",
+   "blocks": [
+    {
+     "t": "thursday",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "reading actual docs like it is 2019",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "my week with a usage limit",
+   "blocks": [
+    {
+     "t": "friday",
+     "w": "xb",
+     "s": 117,
+     "c": "orange",
+     "gap": 23
+    },
+    {
+     "t": "upgraded the plan",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "id": "tk-bro-car-limit-week",
+ "handle": "@jakeryanirl"
+}

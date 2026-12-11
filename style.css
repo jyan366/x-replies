@@ -471,3 +471,10 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
 .pq .qmeta .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:24px}
 .pq .qmeta .chip svg{display:inline-block;vertical-align:-2px;margin-right:4px}
 @media (max-width:760px){.list-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* audience badge: broad viral vs Amazon/eCom niche */
+.chip.aud{font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:10.5px}
+.chip.aud.broad{background:#e3f6ea;color:#17703a}
+.chip.aud.amazon{background:#fff0dd;color:#a85a00}
+.tb-row.altrow .tb-v{color:#17703a}
+@media (max-height:640px) and (max-width:760px){.pcard .chips{display:flex}.pcard .chips .chip:not(.aud){display:none}}

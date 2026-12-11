@@ -1,0 +1,30 @@
+{
+ "type": "hbars",
+ "title": "who is pulling the sled on my project",
+ "subtitle": "not to scale",
+ "footer": "not to scale",
+ "bars": [
+  {
+   "label": "claude",
+   "value": 10,
+   "color": "blue"
+  },
+  {
+   "label": "codex",
+   "value": 9,
+   "color": "blue"
+  },
+  {
+   "label": "cursor",
+   "value": 8,
+   "color": "blue"
+  },
+  {
+   "label": "my brain\n(typing \"no, not that\")",
+   "value": 1,
+   "color": "orange"
+  }
+ ],
+ "id": "tk-bro-chart-sled",
+ "handle": "@jakeryanirl"
+}

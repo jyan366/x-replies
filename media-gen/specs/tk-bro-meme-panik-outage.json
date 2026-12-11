@@ -1,0 +1,47 @@
+{
+ "type": "meme",
+ "template": "panik",
+ "boxes": [
+  {
+   "t": "claude says \"service is busy\"",
+   "box": [
+    0.02,
+    0.03,
+    0.43,
+    0.27
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "ok, switch to codex",
+   "box": [
+    0.02,
+    0.37,
+    0.43,
+    0.27
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  },
+  {
+   "t": "codex is also down",
+   "box": [
+    0.02,
+    0.7,
+    0.43,
+    0.27
+   ],
+   "font": "inter",
+   "color": "black",
+   "upper": false,
+   "stroke": false
+  }
+ ],
+ "id": "tk-bro-meme-panik-outage",
+ "handle": "@jakeryanirl"
+}

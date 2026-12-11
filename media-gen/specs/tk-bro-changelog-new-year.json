@@ -1,0 +1,25 @@
+{
+ "type": "terminal",
+ "kind": "changelog",
+ "title": "BUILDER ROADMAP",
+ "rows": [
+  [
+   "2024",
+   "this is the year"
+  ],
+  [
+   "2025",
+   "ok, this is the year"
+  ],
+  [
+   "2026",
+   "new projects, mostly"
+  ],
+  [
+   "2027",
+   "this is the year (for real)"
+  ]
+ ],
+ "id": "tk-bro-changelog-new-year",
+ "handle": "@jakeryanirl"
+}

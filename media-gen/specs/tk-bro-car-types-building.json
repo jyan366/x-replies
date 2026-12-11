@@ -1,0 +1,83 @@
+{
+ "type": "carousel",
+ "slides": [
+  {
+   "kicker": "types of people building with ai right now",
+   "blocks": [
+    {
+     "t": "1.",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "the one with 9 agents and 0 users",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "types of people building with ai right now",
+   "blocks": [
+    {
+     "t": "2.",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "the one rebuilding their notes app. again",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "types of people building with ai right now",
+   "blocks": [
+    {
+     "t": "3.",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "the one who posts \"shipped\" and the link is a login page",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "kicker": "types of people building with ai right now",
+   "blocks": [
+    {
+     "t": "4.",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "the one who deletes it at 2am and starts over",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 0
+    }
+   ]
+  }
+ ],
+ "id": "tk-bro-car-types-building",
+ "handle": "@jakeryanirl"
+}

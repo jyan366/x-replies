@@ -1,0 +1,13 @@
+{
+ "type": "meme",
+ "template": "skeleton",
+ "panel": {
+  "side": "left",
+  "frac": 1.15,
+  "t": "me waiting for my claude limit to reset",
+  "align": "left"
+ },
+ "boxes": [],
+ "id": "tk-bro-meme-skeleton-limit",
+ "handle": "@jakeryanirl"
+}

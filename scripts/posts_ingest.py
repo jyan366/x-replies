@@ -10,7 +10,7 @@ import sys,json,datetime,_sb
 args=[a for a in sys.argv[1:] if not a.startswith('--')];front='--front' in sys.argv
 if len(args)<2:raise SystemExit(__doc__)
 items=json.load(open(args[0]));batch=args[1]
-F=['text','trend','trend_source_url','why','media_note']
+F=['text','trend','trend_source_url','why','media_note','audience','broad_alt']
 key=lambda t,m:(t or '')+'|'+((m or [{}])[0].get('local_path') or (m or [{}])[0].get('url') or '')
 old=_sb.call('GET','select=text,media,created_at',table='x_posts')
 ex={key(r['text'],r.get('media')) for r in old}
