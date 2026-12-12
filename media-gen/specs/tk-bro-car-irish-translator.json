@@ -130,6 +130,32 @@
      "gap": 0
     }
    ]
+  },
+  {
+   "kicker": "irish to american translator",
+   "blocks": [
+    {
+     "t": "\"any craic?\"",
+     "w": "xb",
+     "s": 117,
+     "c": "blue",
+     "gap": 23
+    },
+    {
+     "t": "irish: anything funny happening?",
+     "w": "xb",
+     "s": 76,
+     "c": "ink",
+     "gap": 14
+    },
+    {
+     "t": "american hears: do you have any drugs",
+     "w": "xb",
+     "s": 76,
+     "c": "orange",
+     "gap": 0
+    }
+   ]
   }
  ],
  "id": "tk-bro-car-irish-translator",
