@@ -478,3 +478,16 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
 .chip.aud.amazon{background:#fff0dd;color:#a85a00}
 .tb-row.altrow .tb-v{color:#17703a}
 @media (max-height:640px) and (max-width:760px){.pcard .chips{display:flex}.pcard .chips .chip:not(.aud){display:none}}
+
+/* Multi-image viewer (Posts tab): +N tile, dots, swipe */
+.xmedia .xm{position:relative}
+.xmedia .more{position:absolute;inset:0;font-style:normal;display:grid;place-items:center;background:rgba(8,24,48,.45);color:#fff;font-weight:700;font-size:22px;pointer-events:none}
+.viewer.gallery{touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.viewer.gallery .vstage img{-webkit-user-drag:none;touch-action:none}
+.viewer.gallery .vnav{z-index:2}
+.viewer.gallery .vdots{display:flex;gap:6px;justify-content:center;align-items:center;padding:2px 0 6px;width:100%}
+.viewer.gallery .vfoot{flex-direction:column;gap:4px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.viewer.gallery .vdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .15s,transform .15s}
+.viewer.gallery .vdots i.on{background:#fff;transform:scale(1.25)}
+body.viewer-open{overflow:hidden}
+@media (max-width:760px){.viewer.gallery .vnav{width:38px;height:38px;font-size:24px;background:rgba(255,255,255,.18)}.viewer.gallery .vnav.prev{left:6px}.viewer.gallery .vnav.next{right:6px}}

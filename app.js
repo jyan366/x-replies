@@ -123,7 +123,7 @@ function openViewer(r,i){
   ${m.length>1?`<button class="vnav prev" aria-label="Previous">‹</button><button class="vnav next" aria-label="Next">›</button><span class="vcount">${i+1} / ${m.length}</span>`:''}
   <div class="vstage">${vid?`<video src="${esc(x.url)}" poster="${esc(x.preview_url||'')}" controls autoplay ${x.type==='animated_gif'?'loop muted playsinline':'playsinline'} preload="metadata"></video>`:`<img src="${esc(x.preview_url||x.url)}" alt="" referrerpolicy="no-referrer">`}</div>
   <div class="vfoot">${x.source==='quoted'?'<span>From the quoted post</span>':x.source==='link'?`<span>Link preview${host(x.link)?': '+esc(host(x.link)):''}</span>`:'<span></span>'}${x.type!=='photo'&&!x.url?`<a href="${esc(r.post_url)}" target="_blank" rel="noopener">Watch on X ${ICON.x}</a>`:''}<a href="${esc(r.post_url)}" target="_blank" rel="noopener">Open post on X ${ICON.x}</a></div>`;
-  V.hidden=false;
+  V.hidden=false;V.classList.remove('gallery');
   V.onclick=e=>{if(e.target===V||e.target.classList.contains('vstage'))closeViewer()};
   V.querySelector('.vclose').onclick=closeViewer;
   const pv=V.querySelector('.prev'),nx=V.querySelector('.next');
@@ -195,7 +195,7 @@ async function undo(){
 $('#btnAccept').onclick=()=>decide('accepted');$('#btnReject').onclick=()=>decide('rejected');$('#btnUndo').onclick=undo;
 $$('#swipeFilter button').forEach(b=>b.onclick=()=>{swipeF=b.dataset.f;$$('#swipeFilter button').forEach(x=>x.classList.toggle('on',x===b));renderDeck()});
 document.addEventListener('keydown',e=>{
-  if(!$('#viewer').hidden){if(e.key==='Escape')closeViewer();else if(e.key==='ArrowLeft')$('#viewer .prev')?.click();else if(e.key==='ArrowRight')$('#viewer .next')?.click();return}
+  if(!$('#viewer').hidden){if(window.XP&&XP.viewerOpen&&XP.viewerOpen()&&e.key==='ArrowDown'){e.preventDefault();closeViewer();return}if(e.key==='Escape')closeViewer();else if(e.key==='ArrowLeft')$('#viewer .prev')?.click();else if(e.key==='ArrowRight')$('#viewer .next')?.click();return}
   if($('#app').hidden||!$('#sheet').hidden&&e.key!=='Escape')return;
   if(e.key==='Escape'){closeSheet();return}
   if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;

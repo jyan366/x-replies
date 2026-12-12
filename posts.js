@@ -18,15 +18,41 @@ const cnt=s=>[...s].length;
 const srcInfo=u=>{const m=/x\.com\/([^/]+)\/status\//.exec(u||'');return m?{label:'@'+m[1]+"'s post",ok:true}:{label:u?'Trend page on X':'',ok:!!u}};
 const imgs=r=>Array.isArray(r.media)?r.media.filter(m=>m&&m.url):[];
 function mediaGrid(r){
-  const m=imgs(r).slice(0,4);if(!m.length)return'';
-  return `<div class="xmedia n${m.length}" data-n="${m.length}">`+m.map((x,i)=>`<button type="button" class="xm" data-mi="${i}" aria-label="Open image ${i+1} full size"><img src="${K.esc(x.url)}" alt="${K.esc(x.alt||'')}" loading="lazy" draggable="false"></button>`).join('')+'</div>'}
+  const all=imgs(r),m=all.slice(0,4);if(!m.length)return'';
+  return `<div class="xmedia n${m.length}" data-n="${all.length}">`+m.map((x,i)=>`<button type="button" class="xm" data-mi="${i}" aria-label="Open image ${i+1} of ${all.length} full size"><img src="${K.esc(x.url)}" alt="${K.esc(x.alt||'')}" loading="lazy" draggable="false">${i===3&&all.length>4?`<i class="more">+${all.length-4}</i>`:''}</button>`).join('')+'</div>'}
+/* Full-screen image viewer: swipe left/right (touch or mouse) or arrow buttons / keyboard to move, swipe down or X to close. */
+let VG=null,vgMoved=false;
+function viewerClose(){const V=K.$('#viewer');V.hidden=true;V.innerHTML='';V.classList.remove('gallery');VG=null;document.body.classList.remove('viewer-open')}
+function viewerGo(i){if(!VG)return;const n=VG.m.length;openImg(VG.r,((i%n)+n)%n)}
 function openImg(r,i){
-  const m=imgs(r),V=K.$('#viewer');if(!m.length)return;i=(i+m.length)%m.length;const x=m[i];
-  V.innerHTML=`<button class="vclose" aria-label="Close">${K.ICON.close}</button>${m.length>1?`<button class="vnav prev" aria-label="Previous">‹</button><button class="vnav next" aria-label="Next">›</button><span class="vcount">${i+1} / ${m.length}</span>`:''}
-  <div class="vstage"><img src="${K.esc(x.url)}" alt="${K.esc(x.alt||'')}"></div><div class="vfoot"><span>${K.esc(x.alt||'')}</span></div>`;
-  V.hidden=false;V.onclick=e=>{if(e.target===V||e.target.classList.contains('vstage')){V.hidden=true;V.innerHTML=''}};
-  V.querySelector('.vclose').onclick=()=>{V.hidden=true;V.innerHTML=''};
-  const pv=V.querySelector('.prev'),nx=V.querySelector('.next');if(pv){pv.onclick=e=>{e.stopPropagation();openImg(r,i-1)};nx.onclick=e=>{e.stopPropagation();openImg(r,i+1)}}}
+  const m=imgs(r),V=K.$('#viewer');if(!m.length)return;i=((i%m.length)+m.length)%m.length;const x=m[i];VG={r,i,m};
+  V.innerHTML=`<button class="vclose" aria-label="Close">${K.ICON.close}</button>${m.length>1?`<button class="vnav prev" aria-label="Previous image">‹</button><button class="vnav next" aria-label="Next image">›</button><span class="vcount" aria-live="polite">${i+1} / ${m.length}</span>`:''}
+  <div class="vstage"><img src="${K.esc(x.url)}" alt="${K.esc(x.alt||'')}" draggable="false"></div><div class="vfoot">${m.length>1?`<div class="vdots" aria-hidden="true">${m.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`:''}<span>${K.esc(x.alt||'')}</span></div>`;
+  V.hidden=false;V.classList.add('gallery');document.body.classList.add('viewer-open');
+  V.onclick=e=>{if(vgMoved){vgMoved=false;return}if(e.target===V||e.target.classList.contains('vstage'))viewerClose()};
+  V.querySelector('.vclose').onclick=e=>{e.stopPropagation();viewerClose()};
+  const pv=V.querySelector('.prev'),nx=V.querySelector('.next');if(pv){pv.onclick=e=>{e.stopPropagation();viewerGo(i-1)};nx.onclick=e=>{e.stopPropagation();viewerGo(i+1)}}
+  [m[i+1],m[i-1]].forEach(y=>{if(y){const im=new Image();im.src=y.url}});
+}
+function bindViewerGestures(){
+  const V=K.$('#viewer');let pid=null,sx=0,sy=0,dx=0,dy=0,mode=null,t0=0;
+  const img=()=>V.querySelector('.vstage img');
+  const reset=()=>{const im=img();if(im){im.style.transition='transform .18s ease,opacity .18s ease';im.style.transform='';im.style.opacity=''}V.style.transition='background .18s ease';V.style.background=''};
+  /* Keep every pointer/touch event inside the viewer so the swipe deck underneath never sees it. */
+  ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel','mousedown','mousemove','mouseup','click'].forEach(t=>V.addEventListener(t,e=>e.stopPropagation(),{passive:t!=='touchmove'}));
+  V.addEventListener('pointerdown',e=>{if(!V.classList.contains('gallery')||e.button>0||e.target.closest('.vnav,.vclose,a'))return;pid=e.pointerId;sx=e.clientX;sy=e.clientY;dx=dy=0;mode=null;t0=Date.now();vgMoved=false});
+  V.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;dx=e.clientX-sx;dy=e.clientY-sy;
+    if(!mode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;mode=Math.abs(dx)>Math.abs(dy)?'x':dy>0?'down':'scroll';vgMoved=true;try{V.setPointerCapture(pid)}catch(_){}}
+    const im=img();if(!im)return;im.style.transition='none';
+    if(mode==='x'){const multi=VG&&VG.m.length>1;im.style.transform=`translateX(${multi?dx:dx*.2}px)`}
+    else if(mode==='down'){im.style.transform=`translateY(${dy}px) scale(${Math.max(.8,1-dy/1200)})`;im.style.opacity=String(Math.max(.4,1-dy/500));V.style.transition='none';V.style.background=`rgba(5,12,26,${Math.max(.3,.92-dy/600)})`}});
+  const end=e=>{if(pid!==e.pointerId)return;pid=null;if(!mode){return}const m0=mode;mode=null;if(e.type==='pointercancel'){reset();return}
+    const fast=Date.now()-t0<300,W=V.clientWidth;
+    if(m0==='x'&&VG&&VG.m.length>1&&(Math.abs(dx)>Math.min(60,W*.18)||(fast&&Math.abs(dx)>25))&&Math.abs(dx)>Math.abs(dy)){viewerGo(VG.i+(dx<0?1:-1));return}
+    if(m0==='down'&&(dy>90||(fast&&dy>40))){viewerClose();V.style.background='';return}
+    reset();setTimeout(()=>{vgMoved=false},350)};
+  V.addEventListener('pointerup',end);V.addEventListener('pointercancel',end);
+}
 function bindMedia(scope,r){scope.querySelectorAll('.xm').forEach(b=>{b.onclick=e=>{e.stopPropagation();openImg(r,+b.dataset.mi)};b.addEventListener('pointerdown',e=>e.stopPropagation())})}
 const hasImg=r=>imgs(r).length>0;
 const noMedia=r=>!r.media_note||/^(none|text|no media|n\/a)$/i.test(r.media_note.trim());
@@ -237,6 +263,6 @@ function openSheet(id){
   S.hidden=false;K.$('#sheetBg').hidden=false;
 }
 
-function init(core){K=core;K.K_esc=K.esc;bindAll()}
-return {init,load,render,counts,key,rows:()=>rows};
+function init(core){K=core;K.K_esc=K.esc;bindAll();bindViewerGestures()}
+return {init,load,render,counts,key,rows:()=>rows,viewerOpen:()=>{const V=document.getElementById('viewer');return !!VG&&!V.hidden&&V.classList.contains('gallery')}};
 })();
