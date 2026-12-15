@@ -173,7 +173,7 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
 .gist{font-size:13px;color:var(--ink2);background:#f6f8fc;border-radius:10px;padding:10px 12px;line-height:1.5}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;top:calc(68px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{color:#8fb8ff;font-weight:700}
 
@@ -201,7 +201,7 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-botto
   .title-group h2{font-size:18px}
   .cadence{padding:6px 10px;font-size:12px}.cadence .muted{display:none}
   .search{max-width:none;min-width:100%}
-  .toast{bottom:calc(80px + var(--safe-b))}
+  .toast{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto}
   .sheet{top:auto;height:92%;width:100%;border-radius:20px 20px 0 0;animation:up .22s ease-out}
   @keyframes up{from{transform:translateY(40px);opacity:.5}}
 }
