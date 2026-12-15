@@ -283,11 +283,19 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 let reasonCtx=null;
 function hideReason(){reasonCtx=null;$('#reason').hidden=true}
 function askReason(table,id,chips){
+  /* never pop the reason box over the card: add a small "Why?" button to the toast instead */
+  const t=$('#toast');if(!t)return;const b=document.createElement('button');b.type='button';b.textContent='Why?';
+  b.onclick=()=>{t.classList.remove('on');openReason(table,id,chips)};
+  const first=t.querySelector('button');first?t.insertBefore(b,first):t.appendChild(b);
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),5000);
+}
+function openReason(table,id,chips){
   reasonCtx={table,id};const R=$('#reason'),inp=$('#reasonInput');inp.value='';
   $('#reasonChips').innerHTML=(chips||[]).map(c=>`<button type="button" class="rchip">${esc(c)}</button>`).join('');
-  $$('#reasonChips .rchip').forEach(b=>b.onclick=()=>{inp.value=b.textContent;inp.focus()});
+  $$('#reasonChips .rchip').forEach(b=>b.onclick=()=>{inp.value=b.textContent;submitReason()});
   R.hidden=false;R.classList.remove('in');void R.offsetWidth;R.classList.add('in');
 }
+document.addEventListener('pointerdown',e=>{const R=$('#reason');if(R&&!R.hidden&&!R.contains(e.target))hideReason()},true);
 async function submitReason(){
   if(!reasonCtx)return;const {table,id}=reasonCtx,v=$('#reasonInput').value.trim();hideReason();if(!v)return;
   const {data,error}=await sb.from(table).update({reject_reason:v}).eq('id',id).select();
