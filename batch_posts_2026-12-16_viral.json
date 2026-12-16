@@ -1,0 +1,411 @@
+[
+ {
+  "text": "",
+  "trend": "Drake meme + Skydive not in Europe",
+  "trend_source_url": "https://x.com/bentossell/status/2132788328110215339",
+  "why": "Meme version of the one idea Jake accepted from viral30. Real Drake template, Takumi.",
+  "audience": "broad",
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-drake-skydive.jpg",
+    "local_path": "media/posts/v16-drake-skydive.jpg",
+    "alt": "Drake meme: rejecting 'getting skydive to work in europe', approving 'booking a flight to where it works'"
+   }
+  ]
+ },
+ {
+  "text": "Joined \ud835\udd4f 8 days ago..\n\nIf you're building with AI, let's connect \ud83e\udd1d",
+  "trend": "Jake's own best format: 'Joined \ud835\udd4f 5 days ago' got 7.8k impressions, 207 likes, 225 replies",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132471950043701576",
+  "why": "Repeat of Jake's top-performing post format with the day count updated. His two biggest posts were both connect posts.",
+  "audience": "broad"
+ },
+ {
+  "text": "Looking for founders in NYC building with AI.\n\nCoffee on me this week. Drop what you're building \ud83d\udc47",
+  "trend": "Jake's own best format: designer portfolio call got 9.4k impressions, 153 replies",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132482616959938796",
+  "why": "Same 'drop it below' invite format as his best post, aimed at NYC founders.",
+  "audience": "broad"
+ },
+ {
+  "text": "what are you building right now?\n\nreply with one line and i'll check it out",
+  "trend": "Jake's own connect/invite posts (7.8k and 9.4k impressions)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132482616959938796",
+  "why": "Low-effort reply invite, same mechanic as his best posts.",
+  "audience": "broad"
+ },
+ {
+  "text": "builders: what's the one thing you shipped this week that you're proud of?\n\ndrop it below, i want to see it",
+  "trend": "Builder showcase invite, same format as Jake's portfolio call",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132482616959938796",
+  "why": "Invite format that drove his most replies, focused on builders.",
+  "audience": "broad"
+ },
+ {
+  "text": "been in NYC a couple of weeks now.\n\nbest coffee spot to work from with a laptop? go",
+  "trend": "Jake's own 'Just moved to NYC from SF. What do I need to check out this weekend?' (494 impressions, 8 replies)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2131402859300483544",
+  "why": "Question post in his own NYC-move format, asks for recommendations.",
+  "audience": "broad"
+ },
+ {
+  "text": "Redesigning our website right now.\n\nWhat's one thing every startup homepage gets wrong?",
+  "trend": "Jake's own website redesign post with hero screenshots (544 impressions)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132230087042883845",
+  "why": "Follow-up question on a topic he already posted about.",
+  "audience": "broad"
+ },
+ {
+  "text": "Don't compete with Skydive\nDon't compete with Skydive\nDon't compete with Skydive\n\nDon't compete with Skydive\nDon't compete with Skydive",
+  "trend": "Jake's own repeated-line post (459 impressions, 7 likes)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132157250265624719",
+  "why": "Same repeated-line format he used himself, updated for Skydive week.",
+  "audience": "broad"
+ },
+ {
+  "text": "Anthropic now runs about 8 Claude agents for every employee.\n\nwhat's your agent to human ratio?",
+  "trend": "Rowan Cheung recap: ~43,000 Claude agents vs ~5,300 employees (8.3k likes, 1.2M views)",
+  "trend_source_url": "https://x.com/rowancheung/status/2132977919509324082",
+  "why": "Real stat from a viral post this week, turned into a reply question.",
+  "audience": "broad"
+ },
+ {
+  "text": "levelsio shared ChartMogul data: SaaS under $300k ARR went from 21.6% to 2% median yearly growth in 3 years.\n\nonly companies over $15M ARR are growing faster than before",
+  "trend": "levelsio ChartMogul SaaS growth post (399 likes, 158 replies, 98k views)",
+  "trend_source_url": "https://x.com/levelsio/status/2132911055483621612",
+  "why": "Real data from a viral post, shared plainly with credit to the source.",
+  "audience": "broad"
+ },
+ {
+  "text": "noah kagan stopped paying for 8 tools this year and saved about $43k.\n\nhis test: could someone on your team rebuild the part you actually use in a day?",
+  "trend": "Noah Kagan cancelled 8 tools post (244 likes, 77 replies)",
+  "trend_source_url": "https://x.com/noahkagan/status/2132827017510846511",
+  "why": "Carousel built from a real viral post, ends with a question.",
+  "audience": "broad",
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-cancelled-1.png",
+    "local_path": "media/posts/v16-car-cancelled-1.png",
+    "alt": "noah kagan stopped paying for 8 tools this year"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-cancelled-2.png",
+    "local_path": "media/posts/v16-car-cancelled-2.png",
+    "alt": "sort your software bill by price"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-cancelled-3.png",
+    "local_path": "media/posts/v16-car-cancelled-3.png",
+    "alt": "for each one: could someone rebuild the part you actually use in a day?"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-cancelled-4.png",
+    "local_path": "media/posts/v16-car-cancelled-4.png",
+    "alt": "not against paying for software, against overpaying"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-cancelled-5.png",
+    "local_path": "media/posts/v16-car-cancelled-5.png",
+    "alt": "which one would you cut first?"
+   }
+  ]
+ },
+ {
+  "text": "what's the first thing you'd hand to skydive?",
+  "trend": "OpenAI Skydive launch reactions (theo 1.6k likes, chubby 924 likes)",
+  "trend_source_url": "https://x.com/theo/status/2133151238674137335",
+  "why": "6-slide carousel on the week's biggest launch, ends by asking people to reply.",
+  "audience": "broad",
+  "media": [
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-agents-1.png",
+    "local_path": "media/posts/v16-car-agents-1.png",
+    "alt": "what i'd hand to skydive first"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-agents-2.png",
+    "local_path": "media/posts/v16-car-agents-2.png",
+    "alt": "1. my inbox"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-agents-3.png",
+    "local_path": "media/posts/v16-car-agents-3.png",
+    "alt": "2. expenses"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-agents-4.png",
+    "local_path": "media/posts/v16-car-agents-4.png",
+    "alt": "3. calendar Tetris"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-agents-5.png",
+    "local_path": "media/posts/v16-car-agents-5.png",
+    "alt": "4. the boring reports"
+   },
+   {
+    "url": "https://jyan366.github.io/x-replies/media/posts/v16-car-agents-6.png",
+    "local_path": "media/posts/v16-car-agents-6.png",
+    "alt": "what would you hand it first?"
+   }
+  ]
+ },
+ {
+  "text": "what did you actually use skydive for this week?\n\nnot the demo. the real thing",
+  "trend": "Skydive reactions everywhere this week",
+  "trend_source_url": "https://x.com/kimmonismus/status/2133156246123368486",
+  "why": "Question post riding the Skydive conversation.",
+  "audience": "broad"
+ },
+ {
+  "text": "everyone's arguing about benchmarks again.\n\nwhat's the one eval you actually trust?",
+  "trend": "Dax 'artificial analysis sucks' (3.1k likes) and 'the new deepseek is incredible' (3.5k likes)",
+  "trend_source_url": "https://x.com/thdxr/status/2133066868982460479",
+  "why": "Question post on this week's benchmark debate.",
+  "audience": "broad"
+ },
+ {
+  "text": "claude is in outlook now.\n\nwhat's the first email you'd let it answer?",
+  "trend": "Claude for Outlook generally available (1.4k likes in first hour)",
+  "trend_source_url": "https://x.com/claudeai/status/2133249367868092649",
+  "why": "Question post on today's launch.",
+  "audience": "broad"
+ },
+ {
+  "text": "Anthropic just passed Meta to become the 7th most valuable public company.\n\nwild few weeks",
+  "trend": "Chubby: Anthropic overtakes Meta (640 likes)",
+  "trend_source_url": "https://x.com/kimmonismus/status/2133211620113264716",
+  "why": "Short reaction to real news this week.",
+  "audience": "broad"
+ },
+ {
+  "text": "openai put out a claimed proof of Beal's conjecture, a 33 year old math problem with a $1M prize.\n\nstill waiting on peer review but that's a sentence i didn't expect to read this year",
+  "trend": "X news story: OpenAI posts claimed proof of Beal's conjecture",
+  "trend_source_url": "https://x.com/i/trending/2132754887008022743",
+  "why": "Real news story trending this week.",
+  "audience": "broad"
+ },
+ {
+  "text": "google launched gemini titanium today, a cyber defense model only approved partners can use.\n\nwould you trust an AI to find the bugs in your own code?",
+  "trend": "Sundar Pichai Gemini Titanium launch (9.9k likes)",
+  "trend_source_url": "https://x.com/sundarpichai/status/2133230996388827377",
+  "why": "Question post on today's biggest launch.",
+  "audience": "broad"
+ },
+ {
+  "text": "shopify shipped 7x more PRs and halved incidents, including through black friday week.\n\nmost companies still freeze deploys that week",
+  "trend": "Gergely Orosz on Shopify PR velocity vs incidents (910 likes)",
+  "trend_source_url": "https://x.com/GergelyOrosz/status/2133117136721580319",
+  "why": "Real data point from a viral post, eCom-adjacent.",
+  "audience": "amazon"
+ },
+ {
+  "text": "every brand will have one of these",
+  "trend": "Short confident take Jake approved on Dec 13",
+  "trend_source_url": null,
+  "why": "Jake specifically liked 'Every brand will have one of these'.",
+  "audience": "amazon"
+ },
+ {
+  "text": "what's the most unhinged thing you've done to get your first users?",
+  "trend": "Jake's own 'being unhinged is the only moat' (536 impressions) + question format",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2131173622202957935",
+  "why": "Turns his own well-liked line into a reply-invite question instead of reposting it.",
+  "audience": "broad"
+ },
+ {
+  "text": "how many times have you hit your usage limit this week?\n\ni lost count",
+  "trend": "Jake's own 'I just oneshotted my usage limit on GPT-6.3 Astra' (463 impressions, 9 likes)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2131482595426992591",
+  "why": "Follow-up question on a topic he posted about himself.",
+  "audience": "broad"
+ },
+ {
+  "text": ">be me\n>ask claude to fix one bug\n>it fixes it\n>it also refactors the whole file\n>all tests pass\n>i don't know what my app does anymore",
+  "trend": "Jake's own greentext (331 impressions, 7 likes) + Astra reactions",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2131813489664540698",
+  "why": "His own greentext format, which performed well for him.",
+  "audience": "broad"
+ },
+ {
+  "text": "people keep asking me what jarvio does.\n\nshort version: thousands of eComm brands are building their own apps with AI and getting stuck. we give them a marketplace to share and use each other's",
+  "trend": "Jake's own context post (774 impressions)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132522116293783773",
+  "why": "Plain explanation in his own words, eCom.",
+  "audience": "amazon"
+ },
+ {
+  "text": "founders: what's the best hire you made this year?",
+  "trend": "Question posts from big accounts this week (dickiebush 'best book', 59 replies)",
+  "trend_source_url": "https://x.com/dickiebush/status/2133180353133064323",
+  "why": "Open question that invites replies.",
+  "audience": "broad"
+ },
+ {
+  "text": "what's one AI tool you tried this month and actually kept using?",
+  "trend": "Question format popular with big accounts",
+  "trend_source_url": "https://x.com/dickiebush/status/2133180353133064323",
+  "why": "Open question that invites replies.",
+  "audience": "broad"
+ },
+ {
+  "text": "which AI model are you daily driving right now?\n\nclaude, astra, gemini or deepseek",
+  "trend": "Model race this week: Astra 6.3, Gemini Neon/Titanium, DeepSeek V4.1",
+  "trend_source_url": "https://x.com/kimmonismus/status/2133183900339879942",
+  "why": "Poll-style question on this week's model releases.",
+  "audience": "broad"
+ },
+ {
+  "text": "hot take: most founders don't need more ideas.\n\nthey need to finish the one they already started",
+  "trend": "Builder advice posts from big accounts",
+  "trend_source_url": null,
+  "why": "Plain opinion in Jake's voice, invites agreement or disagreement.",
+  "audience": "broad"
+ },
+ {
+  "text": "the best feedback i've gotten this year came from someone who told me the idea was bad",
+  "trend": "Founder lessons posts",
+  "trend_source_url": null,
+  "why": "Short founder observation, plain voice.",
+  "audience": "broad"
+ },
+ {
+  "text": "building in public is mostly posting the boring middle.\n\nthe launch is the easy part to post",
+  "trend": "Build in public posts",
+  "trend_source_url": null,
+  "why": "Builder-life observation.",
+  "audience": "broad"
+ },
+ {
+  "text": "fundraising update: still talking to angels, still learning something on every call",
+  "trend": "Founder update posts",
+  "trend_source_url": null,
+  "why": "Honest founder update, no figures.",
+  "audience": "broad"
+ },
+ {
+  "text": "moved to nyc and the biggest change is how many founders you bump into by accident",
+  "trend": "Jake's NYC move posts",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2131402859300483544",
+  "why": "Personal NYC founder line, not a culture-shock joke.",
+  "audience": "broad"
+ },
+ {
+  "text": "if you're a founder in nyc and want to meet up before christmas, reply or dm me",
+  "trend": "Jake's connect posts",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132471950043701576",
+  "why": "Networking invite in his connect-post style.",
+  "audience": "broad"
+ },
+ {
+  "text": "agents are about to use most software more than people do.\n\nwho's building for that?",
+  "trend": "Aaron Levie: tools rebuilt for agents as the main user (366 likes, 105 replies)",
+  "trend_source_url": "https://x.com/levie/status/2133084083085312409",
+  "why": "Question on a viral take this week.",
+  "audience": "broad"
+ },
+ {
+  "text": "docs and sheets will end up living inside AI, not the other way round.\n\nagree?",
+  "trend": "Aravind Srinivas: AI is the super app for the enterprise",
+  "trend_source_url": "https://x.com/AravSrinivas/status/2133232158236164525",
+  "why": "Agree/disagree question on a current take.",
+  "audience": "broad"
+ },
+ {
+  "text": "scientists using AI say they save about 8 hours a week.\n\nfounders, how many hours is it saving you?",
+  "trend": "Mollick on AI in science (323 likes, 164 replies)",
+  "trend_source_url": "https://x.com/emollick/status/2133041357723664392",
+  "why": "Real stat turned into a reply question.",
+  "audience": "broad"
+ },
+ {
+  "text": "perplexity passed 1 trillion tokens of astra 6.3 usage within 100 hours of launch.\n\nthe pace is ridiculous",
+  "trend": "Aravind Srinivas usage post (952 likes)",
+  "trend_source_url": "https://x.com/AravSrinivas/status/2133084281463619584",
+  "why": "Real figure from a viral post.",
+  "audience": "broad"
+ },
+ {
+  "text": "e2e tests are having a moment.\n\nteams that invested in them for years are now the ones letting agents ship fast",
+  "trend": "Gergely Orosz e2e tests thread (1.2k likes)",
+  "trend_source_url": "https://x.com/GergelyOrosz/status/2133166460100911285",
+  "why": "Builder topic trending this week.",
+  "audience": "broad"
+ },
+ {
+  "text": "agree or disagree: most startups don't have a sales problem, they have a product problem",
+  "trend": "Jake's own 'Sales is a tax you pay for bad marketing...' (598 impressions, 15 likes, his best non-invite text post this week)",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132973976754569298",
+  "why": "Agree/disagree spin on his own best text post.",
+  "audience": "broad"
+ },
+ {
+  "text": "what's the most overrated startup advice you keep hearing?",
+  "trend": "Question posts from big accounts",
+  "trend_source_url": "https://x.com/dickiebush/status/2133180353133064323",
+  "why": "Opinion question that invites replies.",
+  "audience": "broad"
+ },
+ {
+  "text": "show me your setup.\n\nhow many AI tabs do you have open right now?",
+  "trend": "Builder setup posts",
+  "trend_source_url": null,
+  "why": "Low-effort reply invite.",
+  "audience": "broad"
+ },
+ {
+  "text": "drop your startup below.\n\ni'll reply to as many as i can",
+  "trend": "Jake's invite posts",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132482616959938796",
+  "why": "Invite format behind his best posts.",
+  "audience": "broad"
+ },
+ {
+  "text": "amazon sellers: what's the one report you check every single morning?",
+  "trend": "Seller routine questions",
+  "trend_source_url": null,
+  "why": "eCom question, invites replies.",
+  "audience": "amazon"
+ },
+ {
+  "text": "built something for your shopify store this month?\n\ndrop the link, i want to see what people are making",
+  "trend": "Jake's builder invite posts",
+  "trend_source_url": "https://x.com/jakeryanirl/status/2132482616959938796",
+  "why": "Invite format aimed at eCom builders.",
+  "audience": "amazon"
+ },
+ {
+  "text": "2027 planning season.\n\nwhat's the one thing you're cutting next year?",
+  "trend": "Codie Sanchez 25/5 rule for 2027 (300 likes)",
+  "trend_source_url": "https://x.com/Codie_Sanchez/status/2133209048027721812",
+  "why": "Question tied to end-of-year planning posts this week.",
+  "audience": "broad"
+ },
+ {
+  "text": "a16z asked everyone on the team for their big idea for 2027.\n\nif you had to pick one, what's yours?",
+  "trend": "a16z Big Ideas 2027",
+  "trend_source_url": "https://x.com/a16z/status/2133216149475393933",
+  "why": "Question tied to a16z's yearly format.",
+  "audience": "broad"
+ },
+ {
+  "text": "google launched lyria 4, a music model where you can swap one instrument without regenerating the whole song.\n\nthat's the feature i didn't know i wanted",
+  "trend": "Logan Kilpatrick Lyria 4 launch (4.2k likes)",
+  "trend_source_url": "https://x.com/OfficialLoganK/status/2132899753675628698",
+  "why": "Short reaction to a launch this week.",
+  "audience": "broad"
+ },
+ {
+  "text": "replit just brought cline in.\n\ncoding agents are consolidating fast",
+  "trend": "Amjad Masad welcoming Cline to Replit",
+  "trend_source_url": "https://x.com/amasad/status/2133238550019653859",
+  "why": "Short reaction to today's news.",
+  "audience": "broad"
+ },
+ {
+  "text": "it's weird living through the singularity and still having to answer emails",
+  "trend": "Yacine: 'It is really weird actually living through the singularity' (2k likes)",
+  "trend_source_url": "https://x.com/yacineMTB/status/2133011984366891195",
+  "why": "Personal twist on a viral line this week.",
+  "audience": "broad"
+ }
+]
